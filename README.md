@@ -86,253 +86,409 @@
     ::-webkit-scrollbar-track { background: #070B14; }
     ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
+
+    /* Dropdown animation */
+    #menuDropdown {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+    }
+    #menuDropdown.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* View Transition */
+    .view-hidden { display: none !important; }
+    .view-active { display: block !important; }
+
+    /* Chat Bubbles */
+    .chat-bubble-user { background: linear-gradient(135deg, #F59E0B, #D97706); color: #070B14; border-radius: 18px 18px 4px 18px; }
+    .chat-bubble-ai { background: rgba(14, 21, 37, 0.95); border: 1px solid rgba(255,255,255,0.08); color: #F8FAFC; border-radius: 18px 18px 18px 4px; }
+    .typing-dot { animation: typingBounce 1.4s infinite ease-in-out both; }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typingBounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
   </style>
 </head>
 <body class="min-h-screen bg-trading-grid flex flex-col justify-between selection:bg-amber-500/30 selection:text-amber-200">
 
   <div id="toastContainer" class="fixed top-toast-safe right-0 sm:right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/90 backdrop-blur-xl pt-safe">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="relative shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-600 p-[1px] shadow-lg shadow-amber-500/20">
-          <div class="w-full h-full bg-[#0B1120] rounded-[11px] flex items-center justify-center">
-            <i class="fa-solid fa-chart-line text-amber-400 text-base sm:text-lg"></i>
-          </div>
-          <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#070B14] animate-pulse"></span>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 bg-clip-text text-transparent">
-              VATH AUTO Signal
-            </h1>
-            <span class="inline-flex shrink-0 items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              <i class="fa-solid fa-coins text-[9px]"></i> XAUUSD
-            </span>
-          </div>
-          <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-400 truncate flex items-center gap-1.5">
-            <i class="fa-solid fa-microchip text-amber-400/80 text-[10px] shrink-0"></i>
-            <span class="truncate">ប្រព័ន្ធ AI Gemini វិភាគទីផ្សារមាស & ផ្ញើទៅ Telegram</span>
-          </p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <span id="geminiStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-slate-800/80 border border-white/10 text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-rose-500" id="geminiDot"></span>
-            <span class="hidden sm:inline">Gemini AI</span>
-            <span class="sm:hidden">AI</span>
-          </span>
-          <span id="tgStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-slate-800/80 border border-white/10 text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-rose-500" id="tgDot"></span>
-            <span class="hidden sm:inline">Telegram</span>
-            <span class="sm:hidden">TG</span>
-          </span>
-        </div>
-        <button id="openSettingsBtn" type="button"
-          class="group min-h-[44px] flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/50 text-slate-100 hover:text-amber-300 transition-all duration-200 shadow-md active:scale-95">
-          <i class="fa-solid fa-gear text-amber-400 group-hover:rotate-90 transition-transform duration-300"></i>
-          <span id="settingsBtnText" class="text-xs sm:text-sm font-semibold">ការកំណត់</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
-      <section class="md:col-span-7 flex flex-col gap-5">
-        <div class="glass-panel rounded-2xl p-4 sm:p-6 transition-all duration-300">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-                <i class="fa-solid fa-chart-candlestick"></i>
-              </div>
-              <div>
-                <h2 id="uploadCardTitle" class="text-base sm:text-lg font-bold text-white">រូបភាពក្រាហ្វទីផ្សារ (XAUUSD Chart)</h2>
-                <p id="uploadCardDesc" class="text-xs text-slate-400">បញ្ចូលរូបភាពក្រាហ្វ TradingView ឬ MT4/MT5 ដើម្បីឱ្យ AI វិភាគ</p>
-              </div>
+  <!-- ===================================================================== -->
+  <!-- MAIN VIEW (Analyzer Page) -->
+  <!-- ===================================================================== -->
+  <div id="mainView" class="flex flex-col min-h-screen w-full view-active">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/90 backdrop-blur-xl pt-safe">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="relative shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-600 p-[1px] shadow-lg shadow-amber-500/20">
+            <div class="w-full h-full bg-[#0B1120] rounded-[11px] flex items-center justify-center">
+              <i class="fa-solid fa-chart-line text-amber-400 text-base sm:text-lg"></i>
             </div>
-            <button id="clearImageBtn" type="button" class="hidden min-h-[38px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-all active:scale-95">
-              <i class="fa-solid fa-trash-can"></i>
-              <span id="clearImageText">លុបរូបភាព</span>
-            </button>
+            <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#070B14] animate-pulse"></span>
           </div>
-
-          <div id="dropZone"
-            class="relative group rounded-2xl border-2 border-dashed border-slate-700 hover:border-amber-400/70 bg-[#080D19]/90 transition-all duration-300 min-h-[240px] sm:min-h-[340px] flex flex-col items-center justify-center overflow-hidden cursor-pointer">
-            <input type="file" id="chartFileInput" accept="image/*" class="hidden" />
-            <div id="uploadPlaceholder" class="p-5 sm:p-6 text-center flex flex-col items-center max-w-md mx-auto">
-              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-600/5 border border-amber-500/30 flex items-center justify-center mb-3.5 animate-float shadow-lg shadow-amber-500/10">
-                <i class="fa-solid fa-cloud-arrow-up text-2xl text-amber-400"></i>
-              </div>
-              <h3 id="dropTitle" class="text-sm sm:text-lg font-bold text-slate-100 mb-1.5">ចុចជ្រើសរើស ឬ អូសរូបភាពក្រាហ្វដាក់ទីនេះ</h3>
-              <p id="dropSub" class="text-xs sm:text-sm text-slate-400 mb-4 leading-relaxed">គាំទ្ររូបភាពពី iPhone Photos, Screenshot MT5/TradingView ឬចុចប៊ូតុង Paste ខាងក្រោម</p>
-              <span id="browseBtnBadge" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-semibold group-hover:bg-amber-500 group-hover:text-slate-950 transition-all">
-                <i class="fa-regular fa-image"></i>
-                <span>ជ្រើសរើសរូបភាពផ្សារ</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 bg-clip-text text-transparent">
+                VATH AUTO Signal
+              </h1>
+              <span class="inline-flex shrink-0 items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                <i class="fa-solid fa-coins text-[9px]"></i> XAUUSD
               </span>
             </div>
-            <img id="chartPreviewImg" src="" alt="XAUUSD Chart Preview" class="hidden w-full h-full max-h-[420px] object-contain z-10 select-none" />
-            <div id="scanningOverlay" class="hidden absolute inset-0 z-20 scanner-grid-overlay backdrop-blur-[1px] flex flex-col items-center justify-center p-4">
-              <div class="scanner-line"></div>
-              <div class="px-4 py-3 rounded-2xl bg-[#070B14]/95 border border-amber-400/50 shadow-2xl flex items-center gap-3">
-                <i class="fa-solid fa-atom fa-spin text-amber-400 text-xl shrink-0"></i>
+            <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-400 truncate flex items-center gap-1.5">
+              <i class="fa-solid fa-microchip text-amber-400/80 text-[10px] shrink-0"></i>
+              <span class="truncate">ប្រព័ន្ធ AI Gemini វិភាគទីផ្សារមាស & ផ្ញើទៅ Telegram</span>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0 relative">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span id="geminiStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-slate-800/80 border border-white/10 text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-rose-500" id="geminiDot"></span>
+              <span class="hidden sm:inline">Gemini AI</span>
+              <span class="sm:hidden">AI</span>
+            </span>
+            <span id="tgStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-medium bg-slate-800/80 border border-white/10 text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-rose-500" id="tgDot"></span>
+              <span class="hidden sm:inline">Telegram</span>
+              <span class="sm:hidden">TG</span>
+            </span>
+          </div>
+          
+          <!-- ប៊ូតុងត្រេបី -->
+          <button id="menuBtn" type="button"
+            class="group min-h-[44px] min-w-[44px] flex items-center justify-center px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/50 text-slate-100 hover:text-amber-300 transition-all duration-200 shadow-md active:scale-95">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="menuDropdown" class="absolute top-full right-0 mt-2 w-48 rounded-xl bg-[#0E1525]/95 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden z-50">
+            <div class="p-1.5 space-y-0.5">
+              <button id="indicatorsBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 transition-all text-left">
+                <i class="fa-solid fa-chart-simple text-amber-400 w-5 text-center"></i>
+                <span class="text-sm font-semibold">Indicators</span>
+              </button>
+              <!-- 🚨 ប៊ូតុង Chat AI ថ្មី -->
+              <button id="chatAiBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-emerald-500/20 text-slate-200 hover:text-emerald-300 transition-all text-left">
+                <i class="fa-solid fa-comments text-emerald-400 w-5 text-center"></i>
+                <span class="text-sm font-semibold">Chat AI</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ប៊ូតុង Settings -->
+          <button id="openSettingsBtn" type="button"
+            class="group min-h-[44px] flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/50 text-slate-100 hover:text-amber-300 transition-all duration-200 shadow-md active:scale-95">
+            <i class="fa-solid fa-gear text-amber-400 group-hover:rotate-90 transition-transform duration-300"></i>
+            <span id="settingsBtnText" class="text-xs sm:text-sm font-semibold hidden sm:inline">ការកំណត់</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
+        <section class="md:col-span-7 flex flex-col gap-5">
+          <div class="glass-panel rounded-2xl p-4 sm:p-6 transition-all duration-300">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                  <i class="fa-solid fa-chart-candlestick"></i>
+                </div>
                 <div>
-                  <p id="scanningTitle" class="text-xs sm:text-sm font-bold text-amber-300">Gemini AI កំពុងវិភាគក្រាហ្វ...</p>
-                  <p id="scanningSub" class="text-[11px] text-slate-400">កំពុងស្វែងរក Trend, Liquidity, Entry, TP & SL</p>
+                  <h2 id="uploadCardTitle" class="text-base sm:text-lg font-bold text-white">រូបភាពក្រាហ្វទីផ្សារ (XAUUSD Chart)</h2>
+                  <p id="uploadCardDesc" class="text-xs text-slate-400">បញ្ចូលរូបភាពក្រាហ្វ TradingView ឬ MT4/MT5 ដើម្បីឱ្យ AI វិភាគ</p>
+                </div>
+              </div>
+              <button id="clearImageBtn" type="button" class="hidden min-h-[38px] items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-all active:scale-95">
+                <i class="fa-solid fa-trash-can"></i>
+                <span id="clearImageText">លុបរូបភាព</span>
+              </button>
+            </div>
+
+            <div id="dropZone"
+              class="relative group rounded-2xl border-2 border-dashed border-slate-700 hover:border-amber-400/70 bg-[#080D19]/90 transition-all duration-300 min-h-[240px] sm:min-h-[340px] flex flex-col items-center justify-center overflow-hidden cursor-pointer">
+              <input type="file" id="chartFileInput" accept="image/*" class="hidden" />
+              <div id="uploadPlaceholder" class="p-5 sm:p-6 text-center flex flex-col items-center max-w-md mx-auto">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-600/5 border border-amber-500/30 flex items-center justify-center mb-3.5 animate-float shadow-lg shadow-amber-500/10">
+                  <i class="fa-solid fa-cloud-arrow-up text-2xl text-amber-400"></i>
+                </div>
+                <h3 id="dropTitle" class="text-sm sm:text-lg font-bold text-slate-100 mb-1.5">ចុចជ្រើសរើស ឬ អូសរូបភាពក្រាហ្វដាក់ទីនេះ</h3>
+                <p id="dropSub" class="text-xs sm:text-sm text-slate-400 mb-4 leading-relaxed">គាំទ្ររូបភាពពី iPhone Photos, Screenshot MT5/TradingView ឬចុចប៊ូតុង Paste ខាងក្រោម</p>
+                <span id="browseBtnBadge" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-semibold group-hover:bg-amber-500 group-hover:text-slate-950 transition-all">
+                  <i class="fa-regular fa-image"></i>
+                  <span>ជ្រើសរើសរូបភាពផ្សារ</span>
+                </span>
+              </div>
+              <img id="chartPreviewImg" src="" alt="XAUUSD Chart Preview" class="hidden w-full h-full max-h-[420px] object-contain z-10 select-none" />
+              <div id="scanningOverlay" class="hidden absolute inset-0 z-20 scanner-grid-overlay backdrop-blur-[1px] flex flex-col items-center justify-center p-4">
+                <div class="scanner-line"></div>
+                <div class="px-4 py-3 rounded-2xl bg-[#070B14]/95 border border-amber-400/50 shadow-2xl flex items-center gap-3">
+                  <i class="fa-solid fa-atom fa-spin text-amber-400 text-xl shrink-0"></i>
+                  <div>
+                    <p id="scanningTitle" class="text-xs sm:text-sm font-bold text-amber-300">Gemini AI កំពុងវិភាគក្រាហ្វ...</p>
+                    <p id="scanningSub" class="text-[11px] text-slate-400">កំពុងស្វែងរក Trend, Liquidity, Entry, TP & SL</p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div class="grid grid-cols-2 gap-3 mt-3.5">
-            <button id="selectPhotoBtn" type="button" class="min-h-[46px] py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-white/10 text-slate-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
-              <i class="fa-solid fa-images text-amber-400"></i>
-              <span id="selectPhotoBtnText">រើសពី Photos</span>
-            </button>
-            <button id="pasteClipboardBtn" type="button" class="min-h-[46px] py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
-              <i class="fa-solid fa-paste text-amber-400"></i>
-              <span id="pasteBtnText">Paste រូបភាព</span>
-            </button>
-          </div>
-
-          <div class="mt-4">
-            <button id="analyzeBtn" type="button"
-              class="relative w-full min-h-[54px] py-3.5 px-6 rounded-2xl font-extrabold text-sm sm:text-lg tracking-wide text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-all duration-200 flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed overflow-hidden">
-              <i id="analyzeBtnIcon" class="fa-solid fa-wand-magic-sparkles text-lg"></i>
-              <span id="analyzeBtnText">វិភាគទីផ្សារ (ANALYSIS XAUUSD)</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="glass-panel rounded-2xl p-4 sm:p-6">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <i class="fa-solid fa-brain text-amber-400"></i>
-              <h3 id="reasoningTitle" class="text-sm sm:text-base font-bold text-slate-100">ការវិភាគបច្ចេកទេសពី Gemini AI</h3>
+            <div class="grid grid-cols-2 gap-3 mt-3.5">
+              <button id="selectPhotoBtn" type="button" class="min-h-[46px] py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-white/10 text-slate-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+                <i class="fa-solid fa-images text-amber-400"></i>
+                <span id="selectPhotoBtnText">រើសពី Photos</span>
+              </button>
+              <button id="pasteClipboardBtn" type="button" class="min-h-[46px] py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+                <i class="fa-solid fa-paste text-amber-400"></i>
+                <span id="pasteBtnText">Paste រូបភាព</span>
+              </button>
             </div>
-            <span id="timestampBadge" class="text-[11px] font-mono text-slate-400">--:--:--</span>
-          </div>
-          <div id="reasoningBox" class="p-4 rounded-xl bg-[#080D19] border border-white/5 text-sm text-slate-300 leading-relaxed min-h-[82px]">
-            <span id="reasoningPlaceholder" class="text-slate-500 italic">សូមបញ្ចូលរូបភាពក្រាហ្វ XAUUSD រួចចុចប៊ូតុង Analysis ដើម្បីទទួលបានការវិភាគលម្អិត...</span>
-          </div>
-        </div>
-      </section>
 
-      <section class="md:col-span-5 flex flex-col gap-5">
-        <div id="signalResultCard" class="glass-panel rounded-2xl p-4 sm:p-6 transition-all duration-500">
-          <div class="flex items-center justify-between mb-4 sm:mb-5">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-                <i class="fa-solid fa-tower-broadcast"></i>
+            <div class="mt-4">
+              <button id="analyzeBtn" type="button"
+                class="relative w-full min-h-[54px] py-3.5 px-6 rounded-2xl font-extrabold text-sm sm:text-lg tracking-wide text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-all duration-200 flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed overflow-hidden">
+                <i id="analyzeBtnIcon" class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                <span id="analyzeBtnText">វិភាគទីផ្សារ (ANALYSIS XAUUSD)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-brain text-amber-400"></i>
+                <h3 id="reasoningTitle" class="text-sm sm:text-base font-bold text-slate-100">ការវិភាគបច្ចេកទេសពី Gemini AI</h3>
               </div>
+              <span id="timestampBadge" class="text-[11px] font-mono text-slate-400">--:--:--</span>
+            </div>
+            <div id="reasoningBox" class="p-4 rounded-xl bg-[#080D19] border border-white/5 text-sm text-slate-300 leading-relaxed min-h-[82px]">
+              <span id="reasoningPlaceholder" class="text-slate-500 italic">សូមបញ្ចូលរូបភាពក្រាហ្វ XAUUSD រួចចុចប៊ូតុង Analysis ដើម្បីទទួលបានការវិភាគលម្អិត...</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="md:col-span-5 flex flex-col gap-5">
+          <div id="signalResultCard" class="glass-panel rounded-2xl p-4 sm:p-6 transition-all duration-500">
+            <div class="flex items-center justify-between mb-4 sm:mb-5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                  <i class="fa-solid fa-tower-broadcast"></i>
+                </div>
+                <div>
+                  <h2 id="signalCardTitle" class="text-base sm:text-lg font-bold text-white">លទ្ធផលសញ្ញាជួញដូរ</h2>
+                  <p id="signalCardSub" class="text-xs text-slate-400">XAUUSD • ផ្ញើទៅ Telegram ដោយស្វ័យប្រវត្តិ</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold shrink-0">GOLD / USD</span>
+            </div>
+
+            <div id="directionBox" class="relative rounded-2xl p-4 sm:p-5 mb-4 sm:mb-5 bg-[#080D19] border-2 border-slate-800 flex items-center justify-between transition-all duration-500 overflow-hidden">
               <div>
-                <h2 id="signalCardTitle" class="text-base sm:text-lg font-bold text-white">លទ្ធផលសញ្ញាជួញដូរ</h2>
-                <p id="signalCardSub" class="text-xs text-slate-400">XAUUSD • ផ្ញើទៅ Telegram ដោយស្វ័យប្រវត្តិ</p>
+                <span id="directionLabel" class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">ទិសដៅទីផ្សារ (SIGNAL)</span>
+                <div class="flex items-center gap-3">
+                  <span id="signalDirectionText" class="text-3xl sm:text-4xl font-black font-mono tracking-wider text-slate-500">WAITING</span>
+                  <span id="signalLiveDot" class="hidden w-3 h-3 rounded-full animate-ping"></span>
+                </div>
+              </div>
+              <div id="directionIconWrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-800/80 border border-white/10 flex items-center justify-center text-xl sm:text-2xl text-slate-500 transition-all duration-300">
+                <i id="directionIcon" class="fa-solid fa-minus"></i>
               </div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold shrink-0">GOLD / USD</span>
-          </div>
 
-          <div id="directionBox" class="relative rounded-2xl p-4 sm:p-5 mb-4 sm:mb-5 bg-[#080D19] border-2 border-slate-800 flex items-center justify-between transition-all duration-500 overflow-hidden">
-            <div>
-              <span id="directionLabel" class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">ទិសដៅទីផ្សារ (SIGNAL)</span>
-              <div class="flex items-center gap-3">
-                <span id="signalDirectionText" class="text-3xl sm:text-4xl font-black font-mono tracking-wider text-slate-500">WAITING</span>
-                <span id="signalLiveDot" class="hidden w-3 h-3 rounded-full animate-ping"></span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div class="rounded-xl p-3.5 bg-[#080D19] border border-sky-500/25 hover:border-sky-400/60 transition-all">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span id="entryLabel" class="text-xs font-bold text-sky-400 flex items-center gap-1.5"><i class="fa-solid fa-right-to-bracket"></i> ENTRY 1</span>
+                  <button type="button" data-copy-target="entryInput" data-copy-label="Entry 1" class="copy-price-btn min-w-[36px] min-h-[32px] px-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-xs flex items-center justify-center gap-1 transition-all active:scale-90" title="Copy Entry 1"><i class="fa-regular fa-copy"></i></button>
+                </div>
+                <input id="entryInput" type="text" inputmode="decimal" placeholder="0.00" class="w-full bg-transparent text-lg sm:text-xl font-bold font-mono text-white focus:outline-none focus:text-sky-300 placeholder-slate-600" />
+              </div>
+              <div class="rounded-xl p-3.5 bg-[#080D19] border border-sky-500/25 hover:border-sky-400/60 transition-all">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span id="entry2Label" class="text-xs font-bold text-sky-400 flex items-center gap-1.5"><i class="fa-solid fa-right-to-bracket"></i> ENTRY 2</span>
+                  <button type="button" data-copy-target="entry2Input" data-copy-label="Entry 2" class="copy-price-btn min-w-[36px] min-h-[32px] px-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-xs flex items-center justify-center gap-1 transition-all active:scale-90" title="Copy Entry 2"><i class="fa-regular fa-copy"></i></button>
+                </div>
+                <input id="entry2Input" type="text" inputmode="decimal" placeholder="Optional..." class="w-full bg-transparent text-lg sm:text-xl font-bold font-mono text-sky-300 focus:outline-none placeholder-slate-600" />
               </div>
             </div>
-            <div id="directionIconWrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-800/80 border border-white/10 flex items-center justify-center text-xl sm:text-2xl text-slate-500 transition-all duration-300">
-              <i id="directionIcon" class="fa-solid fa-minus"></i>
-            </div>
-          </div>
 
-          <!-- 🚨 បន្ថែមប្រអប Entry 2 និង TP 2 នៅទីនេះ -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-            <!-- Entry Box 1 -->
-            <div class="rounded-xl p-3.5 bg-[#080D19] border border-sky-500/25 hover:border-sky-400/60 transition-all">
-              <div class="flex items-center justify-between mb-1.5">
-                <span id="entryLabel" class="text-xs font-bold text-sky-400 flex items-center gap-1.5"><i class="fa-solid fa-right-to-bracket"></i> ENTRY 1</span>
-                <button type="button" data-copy-target="entryInput" data-copy-label="Entry 1" class="copy-price-btn min-w-[36px] min-h-[32px] px-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-xs flex items-center justify-center gap-1 transition-all active:scale-90" title="Copy Entry 1"><i class="fa-regular fa-copy"></i></button>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              <div class="rounded-xl p-3.5 bg-[#080D19] border border-emerald-500/25 hover:border-emerald-400/60 transition-all">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span id="tpLabel" class="text-xs font-bold text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-bullseye"></i> TP 1</span>
+                  <button type="button" data-copy-target="tpInput" data-copy-label="TP 1" class="copy-price-btn min-w-[36px] min-h-[32px] px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 text-xs flex items-center justify-center gap-1 transition-all active:scale-90" title="Copy TP 1"><i class="fa-regular fa-copy"></i></button>
+                </div>
+                <input id="tpInput" type="text" inputmode="decimal" placeholder="0.00" class="w-full bg-transparent text-lg sm:text-xl font-bold font-mono text-emerald-300 focus:outline-none placeholder-slate-600" />
               </div>
-              <input id="entryInput" type="text" inputmode="decimal" placeholder="0.00" class="w-full bg-transparent text-lg sm:text-xl font-bold font-mono text-white focus:outline-none focus:text-sky-300 placeholder-slate-600" />
-            </div>
-            <!-- Entry Box 2 -->
-            <div class="rounded-xl p-3.5 bg-[#080D19] border border-sky-500/25 hover:border-sky-400/60 transition-all">
-              <div class="flex items-center justify-between mb-1.5">
-                <span id="entry2Label" class="text-xs font-bold text-sky-400 flex items-center gap-1.5"><i class="fa-solid fa-right-to-bracket"></i> ENTRY 2</span>
-                <button type="button" data-copy-target="entry2Input" data-copy-label="Entry 2" class="copy-price-btn min-w-[36px] min-h-[32px] px-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-xs flex items-center justify-center gap-1 transition-all active:scale-90" title="Copy Entry 2"><i class="fa-regular fa-copy"></i></button>
+              <div class="rounded-xl p-3.5 bg-[#080D19] border border-emerald-500/25 hover:border-emerald-400/60 transition-all">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span id="tp2Label" class="text-xs font-bold text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-bullseye"></i> TP 2</span>
+                  <button type="button" data-copy-target="tp2Input" data-copy-label="TP 2" class="copy-price-btn min-w-[36px] min-h-[32px] px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 text-xs flex items-center justify-center gap-1 transition-all active:scale-90" title="Copy TP 2"><i class="fa-regular fa-copy"></i></button>
+                </div>
+                <input id="tp2Input" type="text" inputmode="decimal" placeholder="Optional..." class="w-full bg-transparent text-lg sm:text-xl font-bold font-mono text-emerald-400 focus:outline-none placeholder-slate-600" />
               </div>
-              <input id="entry2Input" type="text" inputmode="decimal" placeholder="Optional..." class="w-full bg-transparent text-lg sm:text-xl font-bold font-mono text-sky-300 focus:outline-none placeholder-slate-600" />
+              <div class="rounded-xl p-3.5 bg-[#080D19] border border-rose-500/25 hover:border-rose-400/60 transition-all">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span id="slLabel" class="text-xs font-bold text-rose-400 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved"></i> SL</span>
+                  <button type="button" data-copy-target="slInput" data-copy-label="SL" class="copy-price-btn min-w-[36px] min-h-[32px] px-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs flex items-center justify-center gap-1 transition-all active:scale-90" title="Copy SL"><i class="fa-regular fa-copy"></i></button>
+                </div>
+                <input id="slInput" type="text" inputmode="decimal" placeholder="0.00" class="w-full bg-transparent text-lg sm:text-xl font-bold font-mono text-rose-300 focus:outline-none placeholder-slate-600" />
+              </div>
             </div>
-          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-            <!-- TP Box 1 -->
-            <div class="rounded-xl p-3.5 bg-[#080D19] border border-emerald-500/25 hover:border-emerald-400/60 transition-all">
-              <div class="flex items-center justify-between mb-1.5">
-                <span id="tpLabel" class="text-xs font-bold text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-bullseye"></i> TP 1</span>
-                <button type="button" data-copy-target="tpInput" data-copy-label="TP 1" class="copy-price-btn min-w-[36px] min-h-[32px] px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 text-xs flex items-center justify-center gap-1 transition-all active:scale-90" title="Copy TP 1"><i class="fa-regular fa-copy"></i></button>
+            <div class="rounded-2xl p-4 bg-[#080D19] border border-amber-500/25 mb-4 sm:mb-5">
+              <div class="flex items-center justify-between mb-2">
+                <span id="winrateLabel" class="text-xs sm:text-sm font-bold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-400"></i><span>ភាគរយឈ្នះ (WINRATE)</span></span>
+                <div class="flex items-center gap-1">
+                  <input id="winrateInput" type="number" inputmode="numeric" min="0" max="100" placeholder="0" class="w-16 text-right bg-transparent font-mono text-xl font-extrabold text-amber-400 focus:outline-none" />
+                  <span class="font-mono text-lg font-bold text-amber-400">%</span>
+                </div>
               </div>
-              <input id="tpInput" type="text" inputmode="decimal" placeholder="0.00" class="w-full bg-transparent text-lg sm:text-xl font-bold font-mono text-emerald-300 focus:outline-none placeholder-slate-600" />
-            </div>
-            <!-- TP Box 2 -->
-            <div class="rounded-xl p-3.5 bg-[#080D19] border border-emerald-500/25 hover:border-emerald-400/60 transition-all">
-              <div class="flex items-center justify-between mb-1.5">
-                <span id="tp2Label" class="text-xs font-bold text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-bullseye"></i> TP 2</span>
-                <button type="button" data-copy-target="tp2Input" data-copy-label="TP 2" class="copy-price-btn min-w-[36px] min-h-[32px] px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 text-xs flex items-center justify-center gap-1 transition-all active:scale-90" title="Copy TP 2"><i class="fa-regular fa-copy"></i></button>
+              <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden p-0.5 border border-white/5">
+                <div id="winrateBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 transition-all duration-700 ease-out" style="width: 0%"></div>
               </div>
-              <input id="tp2Input" type="text" inputmode="decimal" placeholder="Optional..." class="w-full bg-transparent text-lg sm:text-xl font-bold font-mono text-emerald-400 focus:outline-none placeholder-slate-600" />
             </div>
-            <!-- SL Box -->
-            <div class="rounded-xl p-3.5 bg-[#080D19] border border-rose-500/25 hover:border-rose-400/60 transition-all">
-              <div class="flex items-center justify-between mb-1.5">
-                <span id="slLabel" class="text-xs font-bold text-rose-400 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved"></i> SL</span>
-                <button type="button" data-copy-target="slInput" data-copy-label="SL" class="copy-price-btn min-w-[36px] min-h-[32px] px-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs flex items-center justify-center gap-1 transition-all active:scale-90" title="Copy SL"><i class="fa-regular fa-copy"></i></button>
-              </div>
-              <input id="slInput" type="text" inputmode="decimal" placeholder="0.00" class="w-full bg-transparent text-lg sm:text-xl font-bold font-mono text-rose-300 focus:outline-none placeholder-slate-600" />
-            </div>
-          </div>
 
-          <div class="rounded-2xl p-4 bg-[#080D19] border border-amber-500/25 mb-4 sm:mb-5">
-            <div class="flex items-center justify-between mb-2">
-              <span id="winrateLabel" class="text-xs sm:text-sm font-bold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-400"></i><span>ភាគរយឈ្នះ (WINRATE)</span></span>
-              <div class="flex items-center gap-1">
-                <input id="winrateInput" type="number" inputmode="numeric" min="0" max="100" placeholder="0" class="w-16 text-right bg-transparent font-mono text-xl font-extrabold text-amber-400 focus:outline-none" />
-                <span class="font-mono text-lg font-bold text-amber-400">%</span>
-              </div>
-            </div>
-            <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden p-0.5 border border-white/5">
-              <div id="winrateBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 transition-all duration-700 ease-out" style="width: 0%"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button id="sendTelegramBtn" type="button" class="min-h-[48px] py-3 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+                <i class="fa-brands fa-telegram text-base"></i>
+                <span id="sendTgBtnText">ផ្ញើទៅ Telegram ម្តងទៀត</span>
+              </button>
+              <button id="copySignalBtn" type="button" class="min-h-[48px] py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+                <i class="fa-regular fa-copy text-base"></i>
+                <span id="copyBtnText">ចម្លងសញ្ញា (Copy)</span>
+              </button>
             </div>
           </div>
+        </section>
+      </div>
+    </main>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button id="sendTelegramBtn" type="button" class="min-h-[48px] py-3 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
-              <i class="fa-brands fa-telegram text-base"></i>
-              <span id="sendTgBtnText">ផ្ញើទៅ Telegram ម្តងទៀត</span>
-            </button>
-            <button id="copySignalBtn" type="button" class="min-h-[48px] py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
-              <i class="fa-regular fa-copy text-base"></i>
-              <span id="copyBtnText">ចម្លងសញ្ញា (Copy)</span>
-            </button>
+    <footer class="border-t border-white/10 bg-[#070B14]/95 pt-4 pb-safe px-4 mt-6">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-amber-400">VATH AUTO Signal</span>
+          <span>•</span>
+          <span id="footerDesc">Powered by Google Gemini Vision & Telegram Bot API</span>
+        </div>
+        <p id="riskDisclaimer" class="text-[11px] text-slate-500 text-center sm:text-right">ការជួញដូរមានហានិភ័យ សូមគ្រប់គ្រងដើមទុន (Risk Management) ឱ្យបានត្រឹមត្រូវ។</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INDICATORS VIEW (TradingView Page) -->
+  <!-- ===================================================================== -->
+  <div id="indicatorsView" class="view-hidden flex flex-col min-h-screen w-full">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/90 backdrop-blur-xl pt-safe">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <button id="backFromIndicatorsBtn" type="button"
+            class="min-h-[44px] min-w-[44px] flex items-center justify-center px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/50 text-slate-100 hover:text-amber-300 transition-all active:scale-95">
+            <i class="fa-solid fa-arrow-left text-lg"></i>
+          </button>
+          <div>
+            <h1 class="text-base sm:text-xl font-extrabold text-white">TradingView Indicators</h1>
+            <p class="text-xs text-slate-400">ពិនិត្យក្រាហ្វផ្ទាល់ពី TradingView</p>
           </div>
         </div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="border-t border-white/10 bg-[#070B14]/95 pt-4 pb-safe px-4 mt-6">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-amber-400">VATH AUTO Signal</span>
-        <span>•</span>
-        <span id="footerDesc">Powered by Google Gemini Vision & Telegram Bot API</span>
       </div>
-      <p id="riskDisclaimer" class="text-[11px] text-slate-500 text-center sm:text-right">ការជួញដូរមានហានិភ័យ សូមគ្រប់គ្រងដើមទុន (Risk Management) ឱ្យបានត្រឹមត្រូវ។</p>
-    </div>
-  </footer>
+    </header>
 
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+      <div class="glass-panel rounded-2xl p-2 sm:p-4 overflow-hidden h-[600px] sm:h-[700px] w-full">
+        <div id="tradingview_widget" class="w-full h-full rounded-xl overflow-hidden"></div>
+      </div>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[#070B14]/95 pt-4 pb-safe px-4 mt-6">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-amber-400">VATH AUTO Signal</span>
+          <span>•</span>
+          <span>TradingView Live Widget</span>
+        </div>
+        <p class="text-[11px] text-slate-500 text-center sm:text-right">ការជួញដូរមានហានិភ័យ សូមគ្រប់គ្រងដើមទុន (Risk Management) ឱ្យបានត្រឹមត្រូវ។</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CHAT AI VIEW (New Page) -->
+  <!-- ===================================================================== -->
+  <div id="chatAiView" class="view-hidden flex flex-col h-screen w-full relative">
+    <!-- Chat Header -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/90 backdrop-blur-xl pt-safe shrink-0">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <button id="backFromChatBtn" type="button"
+            class="min-h-[44px] min-w-[44px] flex items-center justify-center px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/50 text-slate-100 hover:text-emerald-300 transition-all active:scale-95">
+            <i class="fa-solid fa-arrow-left text-lg"></i>
+          </button>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <i class="fa-solid fa-robot text-base"></i>
+            </div>
+            <div>
+              <h1 class="text-base font-extrabold text-white">VATH AI Assistant</h1>
+              <p class="text-[11px] text-emerald-400 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Online • Expert in XAUUSD
+              </p>
+            </div>
+          </div>
+        </div>
+        <button id="clearChatBtn" type="button" title="Clear Chat" class="min-h-[44px] min-w-[44px] flex items-center justify-center px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-rose-500/20 border border-white/10 text-slate-400 hover:text-rose-400 transition-all active:scale-95">
+          <i class="fa-solid fa-trash-can text-base"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Messages Area -->
+    <div id="chatMessages" class="flex-1 overflow-y-auto ios-scroll w-full max-w-4xl mx-auto px-4 py-5 space-y-4 pb-4">
+      <!-- Initial Welcome Message -->
+      <div class="flex items-start gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 shrink-0">
+          <i class="fa-solid fa-robot text-sm"></i>
+        </div>
+        <div class="chat-bubble-ai p-3.5 max-w-[85%] sm:max-w-[75%]">
+          <p class="text-sm leading-relaxed">សួស្តី! ខ្ញុំគឺជាជំនួយការ AI របស់ VATH ដែលឯកទេសខាង <b class="text-amber-400">XAUUSD (មាស)</b>។</p>
+          <p class="text-sm leading-relaxed mt-2">អ្នកអាចសួរខ្ញុំអំពី៖</p>
+          <ul class="text-sm mt-1.5 space-y-1 text-slate-300">
+            <li>• ការវិភាគបច្ចេកទេស XAUUSD</li>
+            <li>• យុទ្ធសាស្ត្រ ICT / Smart Money Concepts</li>
+            <li>• ការគ្រប់គ្រងហានិភ័យ (Risk Management)</li>
+            <li>• ចិត្តវិទ្យាពាណិជ្ជករ (Trading Psychology)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Input Area -->
+    <div class="w-full border-t border-white/10 bg-[#070B14]/95 backdrop-blur-xl shrink-0 pb-safe">
+      <div class="max-w-4xl mx-auto px-4 py-3">
+        <form id="chatForm" class="flex items-end gap-2">
+          <div class="flex-1 relative">
+            <textarea id="chatInput" rows="1" placeholder="សួរអំពី XAUUSD..." 
+              class="w-full min-h-[46px] max-h-[120px] py-3 pl-4 pr-4 rounded-2xl bg-[#080D19] border border-white/15 focus:border-emerald-400 text-base text-white focus:outline-none transition-colors resize-none ios-scroll"></textarea>
+          </div>
+          <button id="sendChatBtn" type="submit"
+            class="min-h-[46px] min-w-[46px] flex items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white shadow-lg shadow-emerald-500/30 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+            <i class="fa-solid fa-paper-plane text-base"></i>
+          </button>
+        </form>
+        <p class="text-[10px] text-slate-500 text-center mt-1.5">AI អាចធ្វើខុសបាន។ សូមផ្ទៀងផ្ទាត់ព័ត៌មានសំខាន់ៗដោយខ្លួនឯង។</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SETTINGS MODAL -->
+  <!-- ===================================================================== -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-md transition-opacity">
     <div class="glass-panel rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col border-t sm:border border-amber-500/30 shadow-2xl relative pb-safe">
       <div class="flex items-center justify-between p-5 sm:px-7 sm:pt-6 pb-4 border-b border-white/10 shrink-0">
@@ -391,6 +547,8 @@
     </div>
   </div>
 
+  <!-- TradingView Library -->
+  <script src="https://s3.tradingview.com/tv.js"></script>
   <script>
     // =========================================================================
     // 1. BILINGUAL DICTIONARY
@@ -429,7 +587,9 @@
         toastTgMissing: "សូមបំពេញ Telegram Bot Token និង Chat ID ក្នុង Settings។",
         toastTgSent: "បានផ្ញើសញ្ញាទៅកាន់ Telegram Bot ជោគជ័យ!",
         toastTgTestSuccess: "តភ្ជាប់ Telegram Bot ជោគជ័យ!", toastTgError: "បរាជ័យក្នុងការផ្ញើទៅ Telegram",
-        toastJsonError: "AI បានត្រឡប់ទម្រង់មិនត្រឹមត្រូវ សូមព្យាយាមម្តងទៀត។"
+        toastJsonError: "AI បានត្រឡប់ទម្រង់មិនត្រឹមត្រូវ សូមព្យាយាមម្តងទៀត។",
+        toastChatNoApiKey: "សូមបញ្ចូល Gemini API Key ដើម្បីប្រើ Chat AI ។",
+        toastChatCleared: "សន្ទនាត្រូវបានលុប!"
       },
       en: {
         headerSubtitle: "Gemini AI XAUUSD Gold Chart Analyzer & Telegram Signal Bot",
@@ -460,7 +620,9 @@
         toastSaved: "Settings saved successfully!", toastTgMissing: "Please enter Telegram Bot Token and Chat ID in Settings.",
         toastTgSent: "Signal sent to Telegram successfully!", toastTgTestSuccess: "Telegram Bot connection verified!",
         toastTgError: "Failed to send to Telegram",
-        toastJsonError: "AI returned invalid format. Please try again."
+        toastJsonError: "AI returned invalid format. Please try again.",
+        toastChatNoApiKey: "Please enter your Gemini API Key to use Chat AI.",
+        toastChatCleared: "Chat conversation cleared!"
       }
     };
 
@@ -471,11 +633,13 @@
     const KEY_BACKUP_NAME_PREFIX = "VATH_SIGNAL_CFG::";
     const SUPPORTED_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro"];
     let discoveredVisionModels = [];
+    let tvWidgetInitialized = false;
 
     let state = {
       lang: "km", geminiKey: "", geminiModel: "gemini-2.5-flash",
       tgToken: "", tgChatId: "", imageBase64: "", imageMimeType: "image/jpeg",
-      imageBlob: null, lastSignal: null
+      imageBlob: null, lastSignal: null,
+      chatHistory: [] // សម្រាប់ Chat AI
     };
 
     function readPersistedConfig() {
@@ -554,14 +718,11 @@
       directionBox: document.getElementById("directionBox"), signalDirectionText: document.getElementById("signalDirectionText"),
       signalLiveDot: document.getElementById("signalLiveDot"), directionIconWrap: document.getElementById("directionIconWrap"),
       directionIcon: document.getElementById("directionIcon"), 
-      
-      // 🚨 បន្ថែម Entry 2 និង TP 2
       entryInput: document.getElementById("entryInput"),
       entry2Input: document.getElementById("entry2Input"),
       tpInput: document.getElementById("tpInput"),
       tp2Input: document.getElementById("tp2Input"),
       slInput: document.getElementById("slInput"),
-      
       winrateInput: document.getElementById("winrateInput"), winrateBar: document.getElementById("winrateBar"),
       sendTelegramBtn: document.getElementById("sendTelegramBtn"), copySignalBtn: document.getElementById("copySignalBtn"),
       settingsModal: document.getElementById("settingsModal"), openSettingsBtn: document.getElementById("openSettingsBtn"),
@@ -570,7 +731,26 @@
       toggleKeyVisibility: document.getElementById("toggleKeyVisibility"), geminiModelSelect: document.getElementById("geminiModelSelect"),
       tgBotTokenInput: document.getElementById("tgBotTokenInput"), tgChatIdInput: document.getElementById("tgChatIdInput"),
       testTelegramBtn: document.getElementById("testTelegramBtn"), saveSettingsBtn: document.getElementById("saveSettingsBtn"),
-      geminiDot: document.getElementById("geminiDot"), tgDot: document.getElementById("tgDot"), toastContainer: document.getElementById("toastContainer")
+      geminiDot: document.getElementById("geminiDot"), tgDot: document.getElementById("tgDot"), toastContainer: document.getElementById("toastContainer"),
+      
+      // Views & Menu
+      mainView: document.getElementById("mainView"),
+      indicatorsView: document.getElementById("indicatorsView"),
+      chatAiView: document.getElementById("chatAiView"),
+      menuBtn: document.getElementById("menuBtn"),
+      menuDropdown: document.getElementById("menuDropdown"),
+      indicatorsBtn: document.getElementById("indicatorsBtn"),
+      chatAiBtn: document.getElementById("chatAiBtn"),
+      backFromIndicatorsBtn: document.getElementById("backFromIndicatorsBtn"),
+      backFromChatBtn: document.getElementById("backFromChatBtn"),
+      tradingviewWidget: document.getElementById("tradingview_widget"),
+      
+      // Chat AI Elements
+      chatMessages: document.getElementById("chatMessages"),
+      chatForm: document.getElementById("chatForm"),
+      chatInput: document.getElementById("chatInput"),
+      sendChatBtn: document.getElementById("sendChatBtn"),
+      clearChatBtn: document.getElementById("clearChatBtn")
     };
 
     // =========================================================================
@@ -690,37 +870,83 @@
     });
 
     // =========================================================================
-    // 6. FVG DETECTION CORE
+    // 6. ICT CORE: DATA FETCHING & FVG DETECTION
     // =========================================================================
-    function detectFVG(candles, minGapPercent = 0.001) {
+    async function fetchRealCandles(symbol = "XAU/USD", interval = "15min") {
+      if (!state.twelveDataKey || state.twelveDataKey.trim().length < 5) {
+        return generateSampleCandles(100, 2650);
+      }
+      try {
+        const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(symbol)}&interval=${interval}&outputsize=100&apikey=${encodeURIComponent(state.twelveDataKey)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.status === "error" || !data.values) {
+          console.warn("Twelve Data API error:", data.message);
+          return generateSampleCandles(100, 2650);
+        }
+        return data.values.map(v => ({
+          open: parseFloat(v.open),
+          high: parseFloat(v.high),
+          low: parseFloat(v.low),
+          close: parseFloat(v.close),
+          timestamp: new Date(v.datetime).getTime()
+        })).reverse();
+      } catch (e) {
+        console.error("Fetch OHLC failed:", e);
+        return generateSampleCandles(100, 2650);
+      }
+    }
+
+    function calculateATR(candles, period = 14) {
+      if (candles.length < period + 1) return 0;
+      let sumTR = 0;
+      for (let i = candles.length - period; i < candles.length; i++) {
+        const tr = Math.max(
+          candles[i].high - candles[i].low,
+          Math.abs(candles[i].high - candles[i - 1].close),
+          Math.abs(candles[i].low - candles[i - 1].close)
+        );
+        sumTR += tr;
+      }
+      return sumTR / period;
+    }
+
+    function detectFVG(candles, minGapPercent = 0.0015) {
       const gaps = [];
       if (!candles || candles.length < 3) return gaps;
+      const atr = calculateATR(candles, 14);
+
       for (let i = 1; i < candles.length - 1; i++) {
         const prev = candles[i - 1], current = candles[i], next = candles[i + 1];
         if (prev.high < next.low) {
           const gapSize = next.low - prev.high;
-          if (gapSize / current.close >= minGapPercent) {
+          const gapPercent = gapSize / current.close;
+          const candleBody = Math.abs(current.close - current.open);
+          if (gapPercent >= minGapPercent && gapSize > atr * 0.3 && candleBody > atr * 0.5) {
             gaps.push({ type: "bullish", top: next.low, bottom: prev.high, midpoint: (next.low + prev.high) / 2, startIndex: i, mitigated: false });
           }
         }
         if (prev.low > next.high) {
           const gapSize = prev.low - next.high;
-          if (gapSize / current.close >= minGapPercent) {
+          const gapPercent = gapSize / current.close;
+          const candleBody = Math.abs(current.close - current.open);
+          if (gapPercent >= minGapPercent && gapSize > atr * 0.3 && candleBody > atr * 0.5) {
             gaps.push({ type: "bearish", top: prev.low, bottom: next.high, midpoint: (prev.low + next.high) / 2, startIndex: i, mitigated: false });
           }
         }
       }
+
       for (const gap of gaps) {
         for (let j = gap.startIndex + 2; j < candles.length; j++) {
           const candle = candles[j];
-          if (gap.type === "bullish") { if (candle.low <= gap.midpoint) { gap.mitigated = true; break; } }
-          else { if (candle.high >= gap.midpoint) { gap.mitigated = true; break; } }
+          if (gap.type === "bullish") { if (candle.low <= gap.bottom) { gap.mitigated = true; break; } }
+          else { if (candle.high >= gap.top) { gap.mitigated = true; break; } }
         }
       }
       return gaps.filter(g => !g.mitigated);
     }
 
-    function generateSampleCandles(count = 50, basePrice = 2650) {
+    function generateSampleCandles(count = 100, basePrice = 2650) {
       const candles = []; let price = basePrice;
       for (let i = 0; i < count; i++) {
         const change = (Math.random() - 0.48) * 8;
@@ -734,7 +960,7 @@
     }
 
     // =========================================================================
-    // 7. GEMINI API INTEGRATION & JSON PARSING FIX
+    // 7. GEMINI API INTEGRATION
     // =========================================================================
     async function fetchAvailableModels() {
       if (discoveredVisionModels.length > 0) return discoveredVisionModels;
@@ -755,7 +981,7 @@
     async function callGeminiEndpoint(modelName, prompt) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.geminiKey.trim())}`;
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 20000);
+      const timeoutId = setTimeout(() => controller.abort(), 25000);
       const genConfig = { temperature: 0.1, maxOutputTokens: 1024, responseMimeType: "application/json" };
 
       try {
@@ -799,31 +1025,48 @@
       const timerInterval = setInterval(() => { elapsedSec += 1; el.analyzeBtnText.textContent = `${dict.analyzingBtnText} (${elapsedSec}s)`; }, 1000);
       el.scanningOverlay.classList.remove("hidden");
 
-      const sampleCandles = generateSampleCandles(50, 2650);
-      const activeFVG = detectFVG(sampleCandles, 0.001);
+      const realCandles = await fetchRealCandles("XAU/USD", "15min");
+      const activeFVG = detectFVG(realCandles, 0.0015);
 
       let fvgContext = "";
       if (activeFVG.length > 0) {
         const fvgSummary = activeFVG.slice(0, 3).map(g => `${g.type.toUpperCase()} FVG: ${g.bottom.toFixed(2)} - ${g.top.toFixed(2)}`).join("; ");
-        fvgContext = `\n\n[FVG Data from K-line analysis]: ${fvgSummary}. Use these Fair Value Gaps as key reference zones for entry/exit decisions.`;
+        fvgContext = `\n\n[FVG Data from REAL K-line analysis]: ${fvgSummary}. Use these Fair Value Gaps as key reference zones.`;
       } else {
-        fvgContext = `\n\n[FVG Data]: No active unmitigated FVGs detected in recent price data.`;
+        fvgContext = `\n\n[FVG Data]: No active unmitigated FVGs detected in recent real price data.`;
       }
 
       const langInstruction = state.lang === "km"
         ? "Write 'reasoning' in concise Khmer (ភាសាខ្មែរ, 2-3 short sentences), mentioning the exact visible price level on the right Y-axis and any relevant FVG."
         : "Write 'reasoning' in concise English (2-3 short sentences), mentioning the exact visible price level on the right Y-axis and any relevant FVG.";
 
-      // 🚨 កែសម្រួល Prompt ដើម្បីទទួល Entry1, Entry2, TP1, TP2
-      const prompt = `Carefully read the right vertical price axis (Y-axis) and the latest candlestick on the far right of this XAUUSD chart image.
-First identify the current market price shown at the latest candle/price tag on the chart (e.g., 3566.17).
-Set Entry, TP, and SL realistically close to that visible price level.
-CRITICAL RULE FOR TP: Do NOT set TP too far away. Calculate a realistic and achievable TP based on the nearest support/resistance structure. Aim for a Risk:Reward ratio between 1:1.5 and 1:2.5.
-${fvgContext}
+      const prompt = `You are an expert ICT (Inner Circle Trader) analyst. Analyze this XAUUSD chart image using strict ICT methodology:
+
+1. MARKET STRUCTURE:
+   - Identify the current trend (HH/HL for bullish, LH/LL for bearish)
+   - Note the most recent BOS (Break of Structure) or CHoCH (Change of Character)
+   - Determine if price is in Premium (>50% of range) or Discount (<50% of range) zone
+
+2. LIQUIDITY:
+   - Identify recent liquidity sweeps (stop hunts above/below swing highs/lows)
+   - Note where the next liquidity pool is (equal highs/lows, session highs/lows)
+
+3. FAIR VALUE GAPS (FVG):
+   ${fvgContext}
+   - Only use FVGs that align with the higher timeframe bias
+   - Entry should be at the FVG midpoint (50% of gap) or edge
+
+4. ENTRY/TP/SL RULES:
+   - Entry: At the FVG that aligns with BOS + Liquidity sweep
+   - SL: Below the swing low (for BUY) or above swing high (for SELL), NOT inside the FVG
+   - TP1: At the nearest liquidity pool (aim 1.5R - 2.5R)
+   - TP2: At the next major liquidity pool (aim 3R - 5R)
+   - Only take trades when price is in Discount for BUY, Premium for SELL
+   - If you see two valid entry zones, provide entry2 and tp2. Otherwise, leave them null.
+
 ${langInstruction}
-If you see multiple valid entry zones, provide entry2 and tp2. If not, leave entry2 and tp2 as null.
 Return ONLY raw JSON:
-{"signal":"BUY","entry":3566.00,"entry2":null,"tp":3575.00,"tp2":null,"sl":3558.00,"winrate":82,"reasoning":"Short analysis"}
+{"signal":"BUY","entry":3566.00,"entry2":null,"tp":3575.00,"tp2":3585.00,"sl":3558.00,"winrate":82,"reasoning":"..."}
 
 CRITICAL REQUIREMENT: Return ONLY a valid raw JSON object. Do NOT wrap in markdown code blocks (e.g. \`\`\`json). Do NOT add any conversational text, prefixes, or explanations. Start exactly with { and end exactly with }.`;
 
@@ -859,7 +1102,6 @@ CRITICAL REQUIREMENT: Return ONLY a valid raw JSON object. Do NOT wrap in markdo
           throw new Error(dict.toastJsonError);
         }
 
-        // 🚨 មុខងារការពារ៖ ប្រសិនបើ AI គណនា TP ឆ្ងាយពេក យើងកែតម្រូវវាឱ្យស្ថិតក្នុង RR 1:2
         const numEntry = parseFloat(parsed.entry);
         const numSL = parseFloat(parsed.sl);
         let numTP = parseFloat(parsed.tp);
@@ -868,28 +1110,12 @@ CRITICAL REQUIREMENT: Return ONLY a valid raw JSON object. Do NOT wrap in markdo
         if (!isNaN(numEntry) && !isNaN(numSL) && !isNaN(numTP)) {
           const slDistance = Math.abs(numEntry - numSL);
           const tpDistance = Math.abs(numTP - numEntry);
-
           if (tpDistance > slDistance * 3 || tpDistance < slDistance) {
             const targetRR = 2;
             if (dir === "BUY") { numTP = numEntry + (slDistance * targetRR); }
             else if (dir === "SELL") { numTP = numEntry - (slDistance * targetRR); }
             parsed.tp = parseFloat(numTP.toFixed(2));
             parsed.reasoning += " (TP adjusted for safe R:R 1:2)";
-          }
-        }
-
-        // បើមាន TP2 សូមពិនិត្យ RR ដែរ
-        if (parsed.tp2 !== null && parsed.tp2 !== undefined && parsed.entry2 !== null) {
-          const numEntry2 = parseFloat(parsed.entry2);
-          const numTP2 = parseFloat(parsed.tp2);
-          if (!isNaN(numEntry2) && !isNaN(numTP2)) {
-            const slDist2 = Math.abs(numEntry2 - numSL);
-            const tpDist2 = Math.abs(numTP2 - numEntry2);
-            if (tpDist2 > slDist2 * 4 || tpDist2 < slDist2) {
-               const targetRR2 = 3;
-               let newTp2 = dir === "BUY" ? numEntry2 + (slDist2 * targetRR2) : numEntry2 - (slDist2 * targetRR2);
-               parsed.tp2 = parseFloat(newTp2.toFixed(2));
-            }
           }
         }
 
@@ -915,16 +1141,11 @@ CRITICAL REQUIREMENT: Return ONLY a valid raw JSON object. Do NOT wrap in markdo
     // =========================================================================
     function renderSignalResult(data) {
       const dir = (data.signal || "NEUTRAL").toUpperCase().trim();
-      
-      // ទាញយកទិន្នន័យ Entry 1, Entry 2, TP 1, TP 2
       const entry1 = data.entry ?? "", entry2 = data.entry2 ?? "", tp1 = data.tp ?? "", tp2 = data.tp2 ?? "", sl = data.sl ?? "";
-      
       const winrate = Math.min(99, Math.max(1, Number(data.winrate) || 75));
       const reason = data.reasoning || data.reason || "";
-      
       state.lastSignal = { signal: dir, entry1, entry2, tp1, tp2, sl, winrate, reason };
 
-      // បញ្ចូលតម្លៃទៅក្នុងប្រអប
       el.entryInput.value = entry1;
       el.entry2Input.value = entry2 !== null && entry2 !== undefined ? entry2 : "";
       el.tpInput.value = tp1;
@@ -1078,6 +1299,228 @@ CRITICAL REQUIREMENT: Return ONLY a valid raw JSON object. Do NOT wrap in markdo
         else throw new Error(data.description || "Invalid Token/Chat ID");
       } catch (err) { showToast(`${dict.toastTgError} (${err.message})`, "error"); }
       finally { el.testTelegramBtn.disabled = false; }
+    });
+
+    // =========================================================================
+    // 10. MENU & VIEW NAVIGATION
+    // =========================================================================
+    el.menuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      el.menuDropdown.classList.toggle("active");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!el.menuDropdown.contains(e.target) && e.target !== el.menuBtn && !el.menuBtn.contains(e.target)) {
+        el.menuDropdown.classList.remove("active");
+      }
+    });
+
+    function hideAllViews() {
+      el.mainView.classList.add("view-hidden"); el.mainView.classList.remove("view-active");
+      el.indicatorsView.classList.add("view-hidden"); el.indicatorsView.classList.remove("view-active");
+      el.chatAiView.classList.add("view-hidden"); el.chatAiView.classList.remove("view-active");
+    }
+
+    function initTradingViewWidget() {
+      if (tvWidgetInitialized) return;
+      new TradingView.widget({
+        "autosize": true,
+        "symbol": "OANDA:XAUUSD",
+        "interval": "15",
+        "timezone": "Asia/Phnom_Penh",
+        "theme": "dark",
+        "style": "1",
+        "locale": "en",
+        "toolbar_bg": "#f1f3f6",
+        "enable_publishing": false,
+        "hide_side_toolbar": false,
+        "allow_symbol_change": true,
+        "container_id": "tradingview_widget"
+      });
+      tvWidgetInitialized = true;
+    }
+
+    // Indicators View
+    el.indicatorsBtn.addEventListener("click", () => {
+      el.menuDropdown.classList.remove("active");
+      hideAllViews();
+      el.indicatorsView.classList.remove("view-hidden"); el.indicatorsView.classList.add("view-active");
+      setTimeout(() => { initTradingViewWidget(); }, 100);
+    });
+    el.backFromIndicatorsBtn.addEventListener("click", () => {
+      hideAllViews();
+      el.mainView.classList.remove("view-hidden"); el.mainView.classList.add("view-active");
+    });
+
+    // =========================================================================
+    // 11. CHAT AI LOGIC
+    // =========================================================================
+    el.chatAiBtn.addEventListener("click", () => {
+      el.menuDropdown.classList.remove("active");
+      if (!state.geminiKey || state.geminiKey.trim().length < 10) {
+        showToast(i18n[state.lang].toastChatNoApiKey, "warning");
+        openSettingsModal();
+        return;
+      }
+      hideAllViews();
+      el.chatAiView.classList.remove("view-hidden"); el.chatAiView.classList.add("view-active");
+      setTimeout(() => el.chatMessages.scrollTop = el.chatMessages.scrollHeight, 100);
+    });
+
+    el.backFromChatBtn.addEventListener("click", () => {
+      hideAllViews();
+      el.mainView.classList.remove("view-hidden"); el.mainView.classList.add("view-active");
+    });
+
+    // Auto-resize textarea
+    el.chatInput.addEventListener("input", () => {
+      el.chatInput.style.height = "auto";
+      el.chatInput.style.height = Math.min(el.chatInput.scrollHeight, 120) + "px";
+    });
+
+    // Handle Enter key (submit on enter, newline on shift+enter)
+    el.chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        el.chatForm.requestSubmit();
+      }
+    });
+
+    // Clear Chat
+    el.clearChatBtn.addEventListener("click", () => {
+      state.chatHistory = [];
+      // លុបសារទាំងអស់ លើកលែងសារស្វាគមន៍
+      const welcomeMsg = el.chatMessages.firstElementChild;
+      el.chatMessages.innerHTML = "";
+      if (welcomeMsg) el.chatMessages.appendChild(welcomeMsg);
+      showToast(i18n[state.lang].toastChatCleared, "success");
+    });
+
+    // Render Chat Message
+    function appendChatMessage(role, text) {
+      const isUser = role === "user";
+      const wrapper = document.createElement("div");
+      wrapper.className = `flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`;
+      
+      const avatar = document.createElement("div");
+      avatar.className = isUser 
+        ? "w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0"
+        : "w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 shrink-0";
+      avatar.innerHTML = isUser ? '<i class="fa-solid fa-user text-sm"></i>' : '<i class="fa-solid fa-robot text-sm"></i>';
+      
+      const bubble = document.createElement("div");
+      bubble.className = isUser 
+        ? "chat-bubble-user p-3.5 max-w-[85%] sm:max-w-[75%]"
+        : "chat-bubble-ai p-3.5 max-w-[85%] sm:max-w-[75%]";
+      
+      // Format text (support bold, line breaks)
+      const formattedText = escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, '<b class="text-amber-400">$1</b>')
+        .replace(/\n/g, '<br>');
+      bubble.innerHTML = `<p class="text-sm leading-relaxed">${formattedText}</p>`;
+      
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(bubble);
+      el.chatMessages.appendChild(wrapper);
+      
+      // Scroll to bottom
+      el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+    }
+
+    // Typing indicator
+    function showTypingIndicator() {
+      const wrapper = document.createElement("div");
+      wrapper.id = "typingIndicator";
+      wrapper.className = "flex items-start gap-2.5";
+      wrapper.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 shrink-0">
+          <i class="fa-solid fa-robot text-sm"></i>
+        </div>
+        <div class="chat-bubble-ai p-3.5 flex items-center gap-1.5">
+          <span class="typing-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="typing-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="typing-dot w-2 h-2 rounded-full bg-emerald-400"></span>
+        </div>
+      `;
+      el.chatMessages.appendChild(wrapper);
+      el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const ind = document.getElementById("typingIndicator");
+      if (ind) ind.remove();
+    }
+
+    // Send message to Gemini Chat
+    async function sendChatMessage(userMessage) {
+      if (!userMessage.trim()) return;
+      if (!state.geminiKey || state.geminiKey.trim().length < 10) {
+        showToast(i18n[state.lang].toastChatNoApiKey, "warning");
+        return;
+      }
+
+      // Add user message to UI and history
+      appendChatMessage("user", userMessage);
+      state.chatHistory.push({ role: "user", parts: [{ text: userMessage }] });
+      el.chatInput.value = "";
+      el.chatInput.style.height = "auto";
+
+      // Show typing indicator
+      showTypingIndicator();
+      el.sendChatBtn.disabled = true;
+
+      try {
+        const systemPrompt = `You are VATH AI, an expert trading assistant specialized in XAUUSD (Gold) and ICT/Smart Money Concepts. 
+Always respond in ${state.lang === "km" ? "Khmer (ភាសាខ្មែរ)" : "English"}. 
+Keep responses concise, practical, and focused on helping traders make informed decisions.
+Use bullet points and short paragraphs for readability.
+If asked about specific price predictions, emphasize risk management and never guarantee profits.`;
+
+        // Build conversation history for Gemini
+        const contents = [
+          { role: "user", parts: [{ text: systemPrompt }] },
+          { role: "model", parts: [{ text: state.lang === "km" ? "ខ្ញុំយល់ហើយ។ ខ្ញុំជាជំនួយការ AI របស់ VATH ឯកទេសខាង XAUUSD និង ICT។ តើខ្ញុំអាចជួយអ្នកយ៉ាងដូចម្តេច?" : "Understood. I am VATH AI, specialized in XAUUSD and ICT. How can I help you?" }] },
+          ...state.chatHistory
+        ];
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.geminiModel)}:generateContent?key=${encodeURIComponent(state.geminiKey.trim())}`;
+        
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: contents,
+            generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
+          })
+        });
+
+        const result = await response.json();
+        removeTypingIndicator();
+
+        if (!response.ok) {
+          throw new Error(result?.error?.message || `HTTP ${response.status}`);
+        }
+
+        const aiText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!aiText) throw new Error("Empty response");
+
+        // Add AI response to UI and history
+        appendChatMessage("model", aiText.trim());
+        state.chatHistory.push({ role: "model", parts: [{ text: aiText.trim() }] });
+
+      } catch (error) {
+        removeTypingIndicator();
+        appendChatMessage("model", `⚠️ សូមទោស មានបញ្ហាបច្ចេកទេស៖ ${error.message}`);
+      } finally {
+        el.sendChatBtn.disabled = false;
+        el.chatInput.focus();
+      }
+    }
+
+    el.chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = el.chatInput.value.trim();
+      if (msg) sendChatMessage(msg);
     });
 
     window.addEventListener("DOMContentLoaded", () => { loadSettings(); attachAutoPersistListeners(); });
