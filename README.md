@@ -119,10 +119,7 @@
     .toggle-switch input:checked + .toggle-slider { background-color: #10B981; }
     .toggle-switch input:checked + .toggle-slider:before { transform: translateX(20px); background-color: #fff; }
 
-    /* Symbol Selector Tabs */
-    .symbol-tab {
-      transition: all 0.2s ease;
-    }
+    .symbol-tab { transition: all 0.2s ease; }
     .symbol-tab.active {
       background: linear-gradient(135deg, #F59E0B, #D97706);
       color: #070B14;
@@ -132,6 +129,29 @@
       background: linear-gradient(135deg, #F97316, #EA580C);
       color: #fff;
       box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+
+    .symbol-select-card {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .symbol-select-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    .symbol-select-card.selected {
+      border-color: #10B981 !important;
+      background: rgba(16, 185, 129, 0.1);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    }
+    .symbol-select-card.selected .check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .check-icon {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.2s ease;
     }
   </style>
 </head>
@@ -207,6 +227,11 @@
                 <i class="fa-solid fa-comments text-emerald-400 w-5 text-center"></i>
                 <span class="text-sm font-semibold">Chat AI</span>
               </button>
+              <!-- 🚨 EA Button ថ្មី -->
+              <button id="eaBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-purple-500/20 text-slate-200 hover:text-purple-300 transition-all text-left">
+                <i class="fa-solid fa-robot text-purple-400 w-5 text-center"></i>
+                <span class="text-sm font-semibold">EA</span>
+              </button>
               <a href="https://www.forexfactory.com" target="_blank" rel="noopener noreferrer" id="newsBtn" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-sky-500/20 text-slate-200 hover:text-sky-300 transition-all text-left">
                 <i class="fa-solid fa-newspaper text-sky-400 w-5 text-center"></i>
                 <span class="text-sm font-semibold">News</span>
@@ -223,7 +248,7 @@
       </div>
     </header>
 
-    <!-- 🚨 Symbol Selector Tabs -->
+    <!-- Symbol Selector Tabs -->
     <div class="bg-[#0E1525]/95 border-b border-white/10 px-4 py-2">
       <div class="max-w-7xl mx-auto">
         <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#080D19] border border-white/10">
@@ -284,6 +309,7 @@
             <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
           </span>
           <span class="text-xs sm:text-sm font-bold text-emerald-300">AUTO SIGNAL កំពុងដំណើរការ</span>
+          <span id="autoSymbolsActive" class="text-[10px] sm:text-xs text-emerald-400/70 font-mono">--</span>
           <span id="autoCountdown" class="text-[10px] sm:text-xs text-emerald-400/70 font-mono">--s</span>
         </div>
         <span id="autoLastRun" class="text-[10px] sm:text-xs text-emerald-400/70 font-mono">--:--:--</span>
@@ -640,6 +666,99 @@
     </div>
   </div>
 
+  <!-- Auto Signal Symbol Selection Modal -->
+  <div id="autoSignalSymbolModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-md transition-opacity">
+    <div class="glass-panel rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col border-t sm:border border-emerald-500/30 shadow-2xl relative pb-safe">
+      <div class="flex items-center justify-between p-5 sm:px-7 sm:pt-6 pb-4 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <i class="fa-solid fa-robot text-lg"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">Auto Signal - ជ្រើសរើស Symbol</h3>
+            <p class="text-xs text-slate-400">ជ្រើសរើស Symbol ដែលអ្នកចង់ឱ្យ AI វិភាគស្វ័យប្រវត្តិ</p>
+          </div>
+        </div>
+        <button id="closeAutoSignalModalBtn" type="button" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-800/80 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="p-5 sm:px-7 overflow-y-auto ios-scroll space-y-4 flex-1">
+        <p class="text-sm text-slate-300 leading-relaxed">ជ្រើសរើស Symbol មួយ ឬច្រើនដែលអ្នកចង់ឱ្យ Auto Signal វិភាគរៀងរាល់ 5 នាទី ។</p>
+        
+        <div class="space-y-3">
+          <div id="autoSelectXAUUSD" class="symbol-select-card rounded-xl p-4 bg-[#080D19] border-2 border-white/10 hover:border-amber-400/50">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                  <i class="fa-solid fa-coins text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-base font-bold text-white">XAUUSD</h4>
+                  <p class="text-xs text-slate-400">Gold / US Dollar</p>
+                </div>
+              </div>
+              <div class="check-icon w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white">
+                <i class="fa-solid fa-check text-sm"></i>
+              </div>
+            </div>
+          </div>
+
+          <div id="autoSelectBTCUSD" class="symbol-select-card rounded-xl p-4 bg-[#080D19] border-2 border-white/10 hover:border-orange-400/50">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400">
+                  <i class="fa-brands fa-bitcoin text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-base font-bold text-white">BTCUSD</h4>
+                  <p class="text-xs text-slate-400">Bitcoin / US Dollar</p>
+                </div>
+              </div>
+              <div class="check-icon w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white">
+                <i class="fa-solid fa-check text-sm"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <p class="text-[11px] text-slate-500 text-center">ចុចលើ Symbol ដើម្បីជ្រើស/មិនជ្រើស ។ អ្នកអាចជ្រើសទាំងពីរបាន ។</p>
+      </div>
+
+      <div class="p-5 sm:px-7 pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3 shrink-0">
+        <button id="cancelAutoSignalBtn" type="button" class="min-h-[48px] flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 text-sm font-bold flex items-center justify-center gap-2 transition-all active:scale-95">
+          <i class="fa-solid fa-xmark"></i>
+          <span>បោះបង់</span>
+        </button>
+        <button id="startAutoSignalBtn" type="button" class="min-h-[48px] flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30 transition-all active:scale-95">
+          <i class="fa-solid fa-play"></i>
+          <span>ចាប់ផ្តើម Auto Signal</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🚨 EA Coming Soon Modal -->
+  <div id="eaModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity">
+    <div class="glass-panel rounded-3xl max-w-sm w-full flex flex-col border border-purple-500/30 shadow-2xl relative pb-safe">
+      <div class="p-6 sm:p-8 text-center">
+        <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-purple-500/15 border-2 border-purple-500/30 flex items-center justify-center text-purple-400 animate-pulse">
+          <i class="fa-solid fa-robot text-4xl"></i>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2">EA - Expert Advisor</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-1">មុខងារនេះ</p>
+        <p class="text-lg font-bold text-purple-400 mb-4">មិនទាន់មាន សូមរង់ចាំ</p>
+        <p class="text-xs text-slate-500 leading-relaxed">យើងកំពុងអភិវឌ្ឍន៍ EA ដើម្បីឱ្យអ្នកអាចធ្វើការជួញដូរដោយស្វ័យប្រវត្តិ ។ សូមរង់ចាំការអាប់ដេតនៅពេលខាងមុខ ។</p>
+      </div>
+      
+      <div class="p-5 pt-0">
+        <button id="closeEaModalBtn" type="button" class="w-full min-h-[48px] py-3 px-4 rounded-xl bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-400 hover:to-purple-500 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-purple-500/30 transition-all active:scale-95">
+          <i class="fa-solid fa-check"></i>
+          <span>យល់ព្រម</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://s3.tradingview.com/tv.js"></script>
   <script>
     // =========================================================================
@@ -688,7 +807,9 @@
         toastAutoAnalysisStart: "🤖 ចាប់ផ្តើមវិភាគដោយស្វ័យប្រវត្តិ...",
         toastAutoSent: "✅ បានផ្ញើសញ្ញា {signal} ទៅ Telegram រួចរាល់!",
         toastAutoNeutral: "⚠️ AI មិនរកឃើញសញ្ញាច្បាស់លាស់ (NEUTRAL) ។",
-        toastSymbolSwitched: "បានប្តូរទៅ {symbol}"
+        toastSymbolSwitched: "បានប្តូរទៅ {symbol}",
+        toastAutoSelectSymbol: "⚠️ សូមជ្រើសរើសយ៉ាងហោចណាស់ 1 Symbol",
+        toastAutoStarted: "✅ Auto Signal ចាប់ផ្តើមសម្រាប់: {symbols}"
       },
       en: {
         headerSubtitle: "Gemini AI XAUUSD & BTCUSD Analyzer",
@@ -728,7 +849,9 @@
         toastAutoAnalysisStart: "🤖 Starting auto analysis...",
         toastAutoSent: "✅ Sent {signal} signal to Telegram!",
         toastAutoNeutral: "⚠️ AI did not find a clear signal (NEUTRAL).",
-        toastSymbolSwitched: "Switched to {symbol}"
+        toastSymbolSwitched: "Switched to {symbol}",
+        toastAutoSelectSymbol: "⚠️ Please select at least 1 Symbol",
+        toastAutoStarted: "✅ Auto Signal started for: {symbols}"
       }
     };
 
@@ -740,31 +863,18 @@
     const SUPPORTED_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro"];
     const AUTO_SIGNAL_INTERVAL = 5 * 60;
     
-    // 🚨 Symbol Configuration
     const SYMBOLS = {
       XAUUSD: {
-        name: "XAUUSD",
-        displayName: "XAUUSD",
-        fullName: "Gold / US Dollar",
-        twelveDataSymbol: "XAU/USD",
-        tradingViewSymbol: "OANDA:XAUUSD",
-        icon: "fa-coins",
-        color: "amber",
-        badgeBg: "bg-amber-500/15",
-        badgeText: "text-amber-300",
-        badgeBorder: "border-amber-500/30"
+        name: "XAUUSD", displayName: "XAUUSD", fullName: "Gold / US Dollar",
+        twelveDataSymbol: "XAU/USD", tradingViewSymbol: "OANDA:XAUUSD",
+        icon: "fa-coins", color: "amber",
+        badgeBg: "bg-amber-500/15", badgeText: "text-amber-300", badgeBorder: "border-amber-500/30"
       },
       BTCUSD: {
-        name: "BTCUSD",
-        displayName: "BTCUSD",
-        fullName: "Bitcoin / US Dollar",
-        twelveDataSymbol: "BTC/USD",
-        tradingViewSymbol: "BITSTAMP:BTCUSD",
-        icon: "fa-bitcoin",
-        color: "orange",
-        badgeBg: "bg-orange-500/15",
-        badgeText: "text-orange-300",
-        badgeBorder: "border-orange-500/30"
+        name: "BTCUSD", displayName: "BTCUSD", fullName: "Bitcoin / US Dollar",
+        twelveDataSymbol: "BTC/USD", tradingViewSymbol: "BITSTAMP:BTCUSD",
+        icon: "fa-bitcoin", color: "orange",
+        badgeBg: "bg-orange-500/15", badgeText: "text-orange-300", badgeBorder: "border-orange-500/30"
       }
     };
     
@@ -781,11 +891,11 @@
       imageBlob: null, lastSignal: null,
       chatHistory: [],
       twelveDataKey: "",
-      liveData: null,
-      lastPrice: null,
-      autoSignalEnabled: false,
-      autoSignalLastRun: null,
-      currentSymbol: "XAUUSD" // 🚨 New
+      liveData: null, lastPrice: null,
+      autoSignalEnabled: false, autoSignalLastRun: null,
+      currentSymbol: "XAUUSD",
+      autoSignalSymbols: ["XAUUSD"],
+      pendingAutoSymbols: []
     };
 
     function readPersistedConfig() {
@@ -819,12 +929,13 @@
           state.tgChatId = (saved.tgChatId || "").trim();
           state.twelveDataKey = (saved.twelveDataKey || "").trim();
           state.currentSymbol = saved.currentSymbol || "XAUUSD";
+          state.autoSignalSymbols = saved.autoSignalSymbols || ["XAUUSD"];
           
           if (state.geminiKey || state.tgToken || state.tgChatId || state.twelveDataKey) {
             writePersistedConfig({ 
               lang: state.lang, geminiKey: state.geminiKey, geminiModel: state.geminiModel, 
               tgToken: state.tgToken, tgChatId: state.tgChatId, twelveDataKey: state.twelveDataKey,
-              currentSymbol: state.currentSymbol
+              currentSymbol: state.currentSymbol, autoSignalSymbols: state.autoSignalSymbols
             });
           }
         }
@@ -839,7 +950,7 @@
       writePersistedConfig({ 
         lang: state.lang, geminiKey: state.geminiKey.trim(), geminiModel: state.geminiModel, 
         tgToken: state.tgToken.trim(), tgChatId: state.tgChatId.trim(), twelveDataKey: state.twelveDataKey.trim(),
-        currentSymbol: state.currentSymbol
+        currentSymbol: state.currentSymbol, autoSignalSymbols: state.autoSignalSymbols
       });
       updateConnectionBadges();
     }
@@ -907,8 +1018,20 @@
       autoSignalBanner: document.getElementById("autoSignalBanner"),
       autoCountdown: document.getElementById("autoCountdown"),
       autoLastRun: document.getElementById("autoLastRun"),
+      autoSymbolsActive: document.getElementById("autoSymbolsActive"),
       
-      // 🚨 Symbol Selectors
+      autoSignalSymbolModal: document.getElementById("autoSignalSymbolModal"),
+      closeAutoSignalModalBtn: document.getElementById("closeAutoSignalModalBtn"),
+      cancelAutoSignalBtn: document.getElementById("cancelAutoSignalBtn"),
+      startAutoSignalBtn: document.getElementById("startAutoSignalBtn"),
+      autoSelectXAUUSD: document.getElementById("autoSelectXAUUSD"),
+      autoSelectBTCUSD: document.getElementById("autoSelectBTCUSD"),
+      
+      // 🚨 EA Elements
+      eaBtn: document.getElementById("eaBtn"),
+      eaModal: document.getElementById("eaModal"),
+      closeEaModalBtn: document.getElementById("closeEaModalBtn"),
+      
       tabXAUUSD: document.getElementById("tabXAUUSD"),
       tabBTCUSD: document.getElementById("tabBTCUSD"),
       symbolBadge: document.getElementById("symbolBadge"),
@@ -974,11 +1097,9 @@
       else el.tgDot.className = "w-2 h-2 rounded-full bg-rose-500";
     }
 
-    // 🚨 Update Symbol UI
     function updateSymbolUI() {
       const sym = SYMBOLS[state.currentSymbol];
       
-      // Update tabs
       if (state.currentSymbol === "XAUUSD") {
         el.tabXAUUSD.className = "symbol-tab active min-h-[42px] py-2 px-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2";
         el.tabBTCUSD.className = "symbol-tab btc min-h-[42px] py-2 px-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 text-slate-300";
@@ -987,7 +1108,6 @@
         el.tabXAUUSD.className = "symbol-tab min-h-[42px] py-2 px-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 text-slate-300";
       }
       
-      // Update badges
       const badgeClass = `${sym.badgeBg} ${sym.badgeText} ${sym.badgeBorder}`;
       el.symbolBadge.className = `inline-flex shrink-0 items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold border ${badgeClass}`;
       el.symbolBadge.innerHTML = `<i class="fa-solid ${sym.icon} text-[9px]"></i> ${sym.displayName}`;
@@ -995,14 +1115,33 @@
       el.signalSymbolBadge.className = `px-2.5 py-1 rounded-lg ${sym.badgeBg} border ${sym.badgeBorder} ${sym.badgeText} font-mono text-xs font-bold shrink-0`;
       el.signalSymbolBadge.textContent = sym.displayName;
       
-      // Update live price label
       el.livePriceLabel.textContent = `LIVE ${sym.displayName}`;
-      
-      // Update button text
       el.analyzeBtnText.textContent = `វិភាគ ${sym.displayName} (ANALYSIS)`;
-      
-      // Update chat placeholder
       el.chatInput.placeholder = `សួរអំពី ${sym.displayName}...`;
+    }
+
+    function updateAutoSignalSymbolsUI() {
+      if (state.autoSignalSymbols.length === 0) {
+        el.autoSymbolsActive.textContent = "";
+      } else if (state.autoSignalSymbols.length === 2) {
+        el.autoSymbolsActive.textContent = "[XAUUSD + BTCUSD]";
+      } else {
+        el.autoSymbolsActive.textContent = `[${state.autoSignalSymbols[0]}]`;
+      }
+    }
+
+    function updateAutoSymbolCards() {
+      if (state.pendingAutoSymbols.includes("XAUUSD")) {
+        el.autoSelectXAUUSD.classList.add("selected");
+      } else {
+        el.autoSelectXAUUSD.classList.remove("selected");
+      }
+      
+      if (state.pendingAutoSymbols.includes("BTCUSD")) {
+        el.autoSelectBTCUSD.classList.add("selected");
+      } else {
+        el.autoSelectBTCUSD.classList.remove("selected");
+      }
     }
 
     function showToast(message, type = "info") {
@@ -1033,7 +1172,6 @@
       state.liveData = null;
       state.lastPrice = null;
       
-      // Reset UI
       el.livePrice.textContent = "--.--";
       el.livePriceChange.textContent = "--";
       el.liveRSI.textContent = "--";
@@ -1044,12 +1182,8 @@
       updateSymbolUI();
       saveSettings();
       
-      // Reload live data
-      if (state.twelveDataKey) {
-        fetchLiveXAUUSDData();
-      }
+      if (state.twelveDataKey) fetchLiveXAUUSDData();
       
-      // Reset TradingView widget
       if (state.currentSymbol === "BTCUSD" && tvWidgetInitialized) {
         tvWidgetInitialized = false;
         el.tradingviewWidget.innerHTML = "";
@@ -1062,9 +1196,7 @@
     // 6. LIVE DATA FETCHING
     // =========================================================================
     async function fetchLiveXAUUSDData() {
-      if (!state.twelveDataKey || state.twelveDataKey.trim().length < 5) {
-        return;
-      }
+      if (!state.twelveDataKey || state.twelveDataKey.trim().length < 5) return;
       
       const sym = SYMBOLS[state.currentSymbol];
       
@@ -1104,6 +1236,39 @@
       }
     }
 
+    async function fetchSymbolData(symbolName) {
+      if (!state.twelveDataKey || state.twelveDataKey.trim().length < 5) return null;
+      const sym = SYMBOLS[symbolName];
+      
+      try {
+        const priceRes = await fetch(`https://api.twelvedata.com/price?symbol=${encodeURIComponent(sym.twelveDataSymbol)}&apikey=${state.twelveDataKey}`);
+        const priceData = await priceRes.json();
+        if (priceData.status === "error" || !priceData.price) return null;
+        
+        const currentPrice = parseFloat(priceData.price);
+        const candlesRes = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym.twelveDataSymbol)}&interval=15min&outputsize=100&apikey=${state.twelveDataKey}`);
+        const candlesData = await candlesRes.json();
+        
+        if (candlesData.status !== "error" && candlesData.values) {
+          const candles = candlesData.values.map(v => ({
+            open: parseFloat(v.open), high: parseFloat(v.high), low: parseFloat(v.low), close: parseFloat(v.close)
+          })).reverse();
+          
+          const rsi = calculateRSI(candles, 14);
+          const ema20 = calculateEMA(candles, 20);
+          const ema50 = calculateEMA(candles, 50);
+          const macd = calculateMACD(candles);
+          const trend = currentPrice > ema20 && ema20 > ema50 ? "BULLISH" : (currentPrice < ema20 && ema20 < ema50 ? "BEARISH" : "NEUTRAL");
+          
+          return { price: currentPrice, rsi, ema20, ema50, macd, trend, candles, symbol: symbolName };
+        }
+        return { price: currentPrice, symbol: symbolName };
+      } catch (e) {
+        console.error(`Fetch data for ${symbolName} failed:`, e);
+        return null;
+      }
+    }
+
     function updateLiveDataUI(price, rsi, ema20, macd, trend) {
       if (state.lastPrice !== null && state.lastPrice !== price) {
         el.livePrice.classList.add("price-flash");
@@ -1111,7 +1276,6 @@
       }
       state.lastPrice = price;
       
-      // Format price (BTC needs different formatting)
       if (state.currentSymbol === "BTCUSD") {
         el.livePrice.textContent = price.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
       } else {
@@ -1190,6 +1354,7 @@
         el.autoSignalBanner.classList.remove("hidden");
         el.autoStatusText.textContent = "ON";
         el.autoStatusText.className = "text-[10px] text-emerald-400 font-semibold";
+        updateAutoSignalSymbolsUI();
         if (state.autoSignalLastRun) {
           el.autoLastRun.textContent = new Date(state.autoSignalLastRun).toLocaleTimeString();
         }
@@ -1200,18 +1365,39 @@
       }
     }
 
-    function startAutoSignal() {
+    function openAutoSignalModal() {
       if (!state.geminiKey || state.geminiKey.trim().length < 10 || !state.twelveDataKey || state.twelveDataKey.trim().length < 5) {
         showToast(i18n[state.lang].toastAutoNeedKey, "warning");
         el.autoSignalToggle.checked = false;
-        state.autoSignalEnabled = false;
-        updateAutoSignalUI();
         return;
       }
       
+      state.pendingAutoSymbols = [...state.autoSignalSymbols];
+      updateAutoSymbolCards();
+      el.autoSignalSymbolModal.classList.remove("hidden");
+    }
+
+    function closeAutoSignalModal() {
+      el.autoSignalSymbolModal.classList.add("hidden");
+      el.autoSignalToggle.checked = false;
+    }
+
+    function startAutoSignalWithSymbols() {
+      if (state.pendingAutoSymbols.length === 0) {
+        showToast(i18n[state.lang].toastAutoSelectSymbol, "warning");
+        return;
+      }
+      
+      state.autoSignalSymbols = [...state.pendingAutoSymbols];
       state.autoSignalEnabled = true;
+      saveSettings();
+      
+      closeAutoSignalModal();
       updateAutoSignalUI();
-      showToast(i18n[state.lang].toastAutoOn, "success");
+      
+      const symbolList = state.autoSignalSymbols.join(" + ");
+      showToast(i18n[state.lang].toastAutoStarted.replace("{symbols}", symbolList), "success");
+      
       runAutoSignalAnalysis();
       startAutoCountdown();
     }
@@ -1253,43 +1439,44 @@
       if (!state.autoSignalEnabled || autoSignalAnalysisInProgress) return;
       
       autoSignalAnalysisInProgress = true;
-      console.log(`🤖 Auto Signal (${state.currentSymbol}): Running analysis...`);
+      console.log(`🤖 Auto Signal: Analyzing ${state.autoSignalSymbols.join(", ")}...`);
       showToast(i18n[state.lang].toastAutoAnalysisStart, "info");
       
       try {
         autoSignalCountdown = AUTO_SIGNAL_INTERVAL;
-        await fetchLiveXAUUSDData();
         
-        if (!state.liveData || !state.liveData.candles) {
-          console.warn("Auto Signal: No live data available");
-          autoSignalAnalysisInProgress = false;
-          return;
-        }
-        
-        const sym = SYMBOLS[state.currentSymbol];
-        const candles = state.liveData.candles;
-        const activeFVG = detectFVG(candles, 0.0015);
-        
-        let fvgContext = "";
-        if (activeFVG.length > 0) {
-          const fvgSummary = activeFVG.slice(0, 3).map(g => `${g.type.toUpperCase()} FVG: ${g.bottom.toFixed(2)} - ${g.top.toFixed(2)}`).join("; ");
-          fvgContext = `\n\n[FVG Data]: ${fvgSummary}`;
-        }
-        
-        const liveIndicatorContext = `
+        for (const symbolName of state.autoSignalSymbols) {
+          if (!state.autoSignalEnabled) break;
+          
+          const sym = SYMBOLS[symbolName];
+          const liveData = await fetchSymbolData(symbolName);
+          
+          if (!liveData || !liveData.candles) {
+            console.warn(`No data for ${symbolName}`);
+            continue;
+          }
+          
+          const activeFVG = detectFVG(liveData.candles, 0.0015);
+          let fvgContext = "";
+          if (activeFVG.length > 0) {
+            const fvgSummary = activeFVG.slice(0, 3).map(g => `${g.type.toUpperCase()} FVG: ${g.bottom.toFixed(2)} - ${g.top.toFixed(2)}`).join("; ");
+            fvgContext = `\n\n[FVG Data]: ${fvgSummary}`;
+          }
+          
+          const liveIndicatorContext = `
 [LIVE MARKET DATA - ${sym.displayName}]:
-- Current Price: ${state.liveData.price.toFixed(2)}
-- RSI(14): ${state.liveData.rsi ? state.liveData.rsi.toFixed(1) : "N/A"}
-- EMA20: ${state.liveData.ema20 ? state.liveData.ema20.toFixed(2) : "N/A"}
-- EMA50: ${state.liveData.ema50 ? state.liveData.ema50.toFixed(2) : "N/A"}
-- MACD: ${state.liveData.macd ? state.liveData.macd.toFixed(2) : "N/A"}
-- Trend: ${state.liveData.trend}`;
+- Current Price: ${liveData.price.toFixed(2)}
+- RSI(14): ${liveData.rsi ? liveData.rsi.toFixed(1) : "N/A"}
+- EMA20: ${liveData.ema20 ? liveData.ema20.toFixed(2) : "N/A"}
+- EMA50: ${liveData.ema50 ? liveData.ema50.toFixed(2) : "N/A"}
+- MACD: ${liveData.macd ? liveData.macd.toFixed(2) : "N/A"}
+- Trend: ${liveData.trend}`;
 
-        const langInstruction = state.lang === "km"
-          ? `Write 'reasoning' in concise Khmer (ភាសាខ្មែរ, 2-3 short sentences). Do NOT use Thai script.`
-          : `Write 'reasoning' in concise English (2-3 short sentences).`;
+          const langInstruction = state.lang === "km"
+            ? `Write 'reasoning' in concise Khmer (ភាសាខ្មែរ, 2-3 short sentences). Do NOT use Thai script.`
+            : `Write 'reasoning' in concise English (2-3 short sentences).`;
 
-        const prompt = `You are an expert ICT analyst. Analyze ${sym.displayName} (${sym.fullName}) using this data:
+          const prompt = `You are an expert ICT analyst. Analyze ${sym.displayName} (${sym.fullName}) using this data:
 ${liveIndicatorContext}
 ${fvgContext}
 
@@ -1311,32 +1498,74 @@ Return ONLY raw JSON:
 
 CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
 
-        const result = await callGeminiTextEndpoint(state.geminiModel, prompt);
-        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) throw new Error("Empty response");
-        
-        const parsed = JSON.parse(cleanGeminiOutput(rawText));
+          try {
+            const result = await callGeminiTextEndpoint(state.geminiModel, prompt);
+            const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!rawText) continue;
+            
+            const parsed = JSON.parse(cleanGeminiOutput(rawText));
+            parsed.symbol = symbolName;
+            
+            if (state.currentSymbol === symbolName) {
+              renderSignalResult(parsed);
+            }
+            
+            if (parsed.signal === "BUY" || parsed.signal === "SELL") {
+              if (state.tgToken.trim() && state.tgChatId.trim()) {
+                await sendAutoSignalToTelegram(parsed, symbolName);
+                showToast(`✅ ${symbolName}: ${parsed.signal} @ ${parsed.entry} → Telegram`, "success");
+              }
+            }
+          } catch (err) {
+            console.error(`Analysis failed for ${symbolName}:`, err);
+          }
+        }
         
         state.autoSignalLastRun = Date.now();
         updateAutoSignalUI();
-        renderSignalResult(parsed);
-        
-        if (parsed.signal === "BUY" || parsed.signal === "SELL") {
-          if (state.tgToken.trim() && state.tgChatId.trim()) {
-            await sendSignalToTelegram(true);
-            showToast(i18n[state.lang].toastAutoSent.replace("{signal}", parsed.signal), "success");
-          } else {
-            showToast(`⚠️ Auto Signal: ${parsed.signal} @ ${parsed.entry} (Telegram not configured)`, "warning");
-          }
-        } else {
-          showToast(i18n[state.lang].toastAutoNeutral, "warning");
-        }
-        
       } catch (error) {
         console.error("Auto Signal Error:", error);
         showToast(`Auto Signal Error: ${error.message}`, "error");
       } finally {
         autoSignalAnalysisInProgress = false;
+      }
+    }
+
+    async function sendAutoSignalToTelegram(parsed, symbolName) {
+      const sym = SYMBOLS[symbolName];
+      const token = state.tgToken.trim(), chatId = state.tgChatId.trim();
+      if (!token || !chatId) return;
+      
+      const dir = (parsed.signal || "").toUpperCase();
+      const emoji = dir === "BUY" ? "🟢" : dir === "SELL" ? "🔴" : "🟡";
+      const icon = sym.icon === "fa-bitcoin" ? "₿" : "🥇";
+      
+      let entryText = `🎯 <b>ENTRY 1:</b> <code>${parsed.entry || "N/A"}</code>`;
+      if (parsed.entry2) entryText += `\n🎯 <b>ENTRY 2:</b> <code>${parsed.entry2}</code>`;
+      
+      let tpText = `✅ <b>TP 1:</b> <code>${parsed.tp || "N/A"}</code>`;
+      if (parsed.tp2) tpText += `\n✅ <b>TP 2:</b> <code>${parsed.tp2}</code>`;
+      
+      const caption = [
+        `🏆 <b>🤖 AUTO Signal — ${icon} ${sym.displayName}</b>`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `${emoji} <b>SIGNAL:</b> <code>${dir}</code>`,
+        entryText,
+        tpText,
+        `🛑 <b>SL:</b> <code>${parsed.sl || "N/A"}</code>`,
+        `📊 <b>WINRATE:</b> <code>${parsed.winrate || 0}%</code>`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `🧠 <b>AI Analysis:</b>\n${escapeHtml(parsed.reasoning || "").slice(0, 650)}`
+      ].join("\n");
+      
+      try {
+        await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: caption, parse_mode: "HTML" })
+        });
+      } catch (err) {
+        console.error(`Telegram send failed for ${symbolName}:`, err);
       }
     }
 
@@ -1615,7 +1844,7 @@ ${liveIndicatorContext}
    - TP1: Nearest liquidity (1.5R-2.5R)
    - TP2: Next liquidity (3R-5R)
 
-Note: This is ${sym.displayName}. Price scale differs from XAUUSD (Bitcoin is typically 5-6 digits like 95000, Gold is 4 digits like 2650).
+Note: This is ${sym.displayName}. Price scale differs (Bitcoin 5-6 digits, Gold 4 digits).
 
 ${langInstruction}
 ${languageWarning}
@@ -1711,7 +1940,7 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
       const entry1 = data.entry ?? "", entry2 = data.entry2 ?? "", tp1 = data.tp ?? "", tp2 = data.tp2 ?? "", sl = data.sl ?? "";
       const winrate = Math.min(99, Math.max(1, Number(data.winrate) || 75));
       const reason = data.reasoning || data.reason || "";
-      state.lastSignal = { signal: dir, entry1, entry2, tp1, tp2, sl, winrate, reason, symbol: state.currentSymbol };
+      state.lastSignal = { signal: dir, entry1, entry2, tp1, tp2, sl, winrate, reason, symbol: data.symbol || state.currentSymbol };
 
       el.entryInput.value = entry1;
       el.entry2Input.value = entry2 !== null && entry2 !== undefined ? entry2 : "";
@@ -1777,7 +2006,6 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
       const winrate = el.winrateInput.value.trim() || "0";
       const reason = el.reasoningBox.textContent.trim();
       const emoji = dir === "BUY" ? "🟢" : dir === "SELL" ? "🔴" : "🟡";
-      const autoTag = state.autoSignalEnabled ? "🤖 AUTO " : "";
       const icon = sym.icon === "fa-bitcoin" ? "₿" : "🥇";
 
       let entryText = `🎯 <b>ENTRY 1:</b> <code>${entry1}</code>`;
@@ -1787,7 +2015,7 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
       if (tp2) tpText += `\n✅ <b>TP 2:</b> <code>${tp2}</code>`;
 
       return [
-        `🏆 <b>${autoTag}VATH AUTO Signal — ${sym.displayName}</b>`, 
+        `🏆 <b>VATH AUTO Signal — ${icon} ${sym.displayName}</b>`, 
         `━━━━━━━━━━━━━━━━━━━━`, 
         `${emoji} <b>SIGNAL:</b> <code>${dir}</code>`, 
         entryText,
@@ -1889,11 +2117,52 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
     });
 
     el.autoSignalToggle.addEventListener("change", (e) => {
-      if (e.target.checked) startAutoSignal();
-      else stopAutoSignal();
+      if (e.target.checked) {
+        openAutoSignalModal();
+      } else {
+        stopAutoSignal();
+      }
     });
 
-    // 🚨 Symbol Tabs
+    el.autoSelectXAUUSD.addEventListener("click", () => {
+      const idx = state.pendingAutoSymbols.indexOf("XAUUSD");
+      if (idx > -1) {
+        state.pendingAutoSymbols.splice(idx, 1);
+      } else {
+        state.pendingAutoSymbols.push("XAUUSD");
+      }
+      updateAutoSymbolCards();
+    });
+
+    el.autoSelectBTCUSD.addEventListener("click", () => {
+      const idx = state.pendingAutoSymbols.indexOf("BTCUSD");
+      if (idx > -1) {
+        state.pendingAutoSymbols.splice(idx, 1);
+      } else {
+        state.pendingAutoSymbols.push("BTCUSD");
+      }
+      updateAutoSymbolCards();
+    });
+
+    el.closeAutoSignalModalBtn.addEventListener("click", closeAutoSignalModal);
+    el.cancelAutoSignalBtn.addEventListener("click", closeAutoSignalModal);
+    el.autoSignalSymbolModal.addEventListener("click", (e) => { if (e.target === el.autoSignalSymbolModal) closeAutoSignalModal(); });
+    el.startAutoSignalBtn.addEventListener("click", startAutoSignalWithSymbols);
+
+    // 🚨 EA Button - Show Coming Soon Modal
+    el.eaBtn.addEventListener("click", () => {
+      el.menuDropdown.classList.remove("active");
+      el.eaModal.classList.remove("hidden");
+    });
+
+    el.closeEaModalBtn.addEventListener("click", () => {
+      el.eaModal.classList.add("hidden");
+    });
+
+    el.eaModal.addEventListener("click", (e) => {
+      if (e.target === el.eaModal) el.eaModal.classList.add("hidden");
+    });
+
     el.tabXAUUSD.addEventListener("click", () => switchSymbol("XAUUSD"));
     el.tabBTCUSD.addEventListener("click", () => switchSymbol("BTCUSD"));
 
