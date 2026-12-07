@@ -227,10 +227,13 @@
                 <i class="fa-solid fa-comments text-emerald-400 w-5 text-center"></i>
                 <span class="text-sm font-semibold">Chat AI</span>
               </button>
-              <!-- 🚨 EA Button ថ្មី -->
               <button id="eaBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-purple-500/20 text-slate-200 hover:text-purple-300 transition-all text-left">
                 <i class="fa-solid fa-robot text-purple-400 w-5 text-center"></i>
                 <span class="text-sm font-semibold">EA</span>
+              </button>
+              <button id="aboutBtn" type="button" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-indigo-500/20 text-slate-200 hover:text-indigo-300 transition-all text-left">
+                <i class="fa-solid fa-circle-info text-indigo-400 w-5 text-center"></i>
+                <span class="text-sm font-semibold">About</span>
               </button>
               <a href="https://www.forexfactory.com" target="_blank" rel="noopener noreferrer" id="newsBtn" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-sky-500/20 text-slate-200 hover:text-sky-300 transition-all text-left">
                 <i class="fa-solid fa-newspaper text-sky-400 w-5 text-center"></i>
@@ -737,7 +740,7 @@
     </div>
   </div>
 
-  <!-- 🚨 EA Coming Soon Modal -->
+  <!-- EA Coming Soon Modal -->
   <div id="eaModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity">
     <div class="glass-panel rounded-3xl max-w-sm w-full flex flex-col border border-purple-500/30 shadow-2xl relative pb-safe">
       <div class="p-6 sm:p-8 text-center">
@@ -754,6 +757,146 @@
         <button id="closeEaModalBtn" type="button" class="w-full min-h-[48px] py-3 px-4 rounded-xl bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-400 hover:to-purple-500 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-purple-500/30 transition-all active:scale-95">
           <i class="fa-solid fa-check"></i>
           <span>យល់ព្រម</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div id="aboutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity">
+    <div class="glass-panel rounded-3xl max-w-md w-full flex flex-col border border-indigo-500/30 shadow-2xl relative pb-safe max-h-[92vh]">
+      <!-- Header -->
+      <div class="p-5 sm:p-6 text-center border-b border-white/10 shrink-0">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+          <i class="fa-solid fa-chart-line text-3xl"></i>
+        </div>
+        <h3 class="text-lg sm:text-xl font-extrabold bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 bg-clip-text text-transparent">VATH AUTO SIGNAL</h3>
+        <p class="text-[11px] text-slate-400 mt-1">AI-Powered Trading Analysis Platform</p>
+      </div>
+
+      <!-- Content -->
+      <div class="p-5 sm:p-6 overflow-y-auto ios-scroll flex-1 space-y-5">
+        <!-- Team Section -->
+        <div class="text-center">
+          <p class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-3">បង្កើតឡើងដោយស្នាដៃ</p>
+          <div class="grid grid-cols-3 gap-2">
+            <!-- 🚨 VATH ជាមួយរូបភាព -->
+            <div class="rounded-xl p-3 bg-[#080D19] border border-indigo-500/30">
+              <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-indigo-500/20 border border-indigo-400/40 overflow-hidden">
+                <img src="https://i.postimg.cc/c4mJ2fjg/photo-2026-12-06-00-49-28.jpg" alt="VATH" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs font-bold text-white">VATH</p>
+            </div>
+            <!-- 🚨 YATHY ជាមួយរូបភាព -->
+            <div class="rounded-xl p-3 bg-[#080D19] border border-purple-500/30">
+              <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-purple-500/20 border border-purple-400/40 overflow-hidden">
+                <img src="https://i.postimg.cc/7hjVQGp8/photo-2026-12-07-09-43-30.jpg" alt="YATHY" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs font-bold text-white">YATHY</p>
+            </div>
+            <!-- 🚨 NARITH ជាមួយរូបភាព -->
+            <div class="rounded-xl p-3 bg-[#080D19] border border-pink-500/30">
+              <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-pink-500/20 border border-pink-400/40 overflow-hidden">
+                <img src="https://i.postimg.cc/C5wBMFk7/photo-2026-12-07-09-46-19.jpg" alt="NARITH" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs font-bold text-white">NARITH</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Purpose Section -->
+        <div class="rounded-xl p-4 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-indigo-500/20">
+          <div class="flex items-start gap-2 mb-2">
+            <i class="fa-solid fa-bullseye text-indigo-400 mt-0.5"></i>
+            <p class="text-xs font-bold text-indigo-300 uppercase tracking-wider">គោលបំណង</p>
+          </div>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            បង្កើតឡើងក្នុងគោលបំណងជួយអ្នកដែលចូលមកវិស័យនេះដំបូង ដែលមិនទាន់ចេះវិភាគទីផ្សារ និងមិនងាយខាតបង់ទៅលើវិស័យនេះ ។ ទើបយើងទាំងបីនាក់បានបង្កើតវាឡើងមក ។
+          </p>
+        </div>
+
+        <!-- AI Systems -->
+        <div class="rounded-xl p-4 bg-[#080D19] border border-emerald-500/20">
+          <div class="flex items-start gap-2 mb-2">
+            <i class="fa-solid fa-microchip text-emerald-400 mt-0.5"></i>
+            <p class="text-xs font-bold text-emerald-300 uppercase tracking-wider">ប្រព័ន្ធ AI ដែលប្រើប្រាស់</p>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">ប្រព័ន្ធនេះប្រើ AI ច្រើនដំណាលគ្នា ដើម្បីធ្វើការក្នុងពេលតែមួយ ៖</p>
+          <div class="grid grid-cols-2 gap-1.5">
+            <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-semibold text-emerald-200">Gemini</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-sky-500/10 border border-sky-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+              <span class="text-xs font-semibold text-sky-200">Kimi</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+              <span class="text-xs font-semibold text-purple-200">GPT</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span class="text-xs font-semibold text-amber-200">Manus</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 col-span-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+              <span class="text-xs font-semibold text-indigo-200">DeepSeek</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div class="rounded-xl p-4 bg-[#080D19] border border-amber-500/20">
+          <div class="flex items-start gap-2 mb-3">
+            <i class="fa-solid fa-star text-amber-400 mt-0.5"></i>
+            <p class="text-xs font-bold text-amber-300 uppercase tracking-wider">មុខងារដែលមាន</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 text-xs text-slate-300">
+              <i class="fa-solid fa-check text-emerald-400 text-[10px]"></i>
+              <span>ភាសាខ្មែរ & អង់គ្លេស</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-300">
+              <i class="fa-solid fa-check text-emerald-400 text-[10px]"></i>
+              <span>Indicators (TradingView Live)</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-300">
+              <i class="fa-solid fa-check text-emerald-400 text-[10px]"></i>
+              <span>News (Forex Factory)</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-300">
+              <i class="fa-solid fa-check text-emerald-400 text-[10px]"></i>
+              <span>AI Chat (សន្ទនាជាមួយ AI)</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-300">
+              <i class="fa-solid fa-check text-emerald-400 text-[10px]"></i>
+              <span>Auto Signal (វិភាគស្វ័យប្រវត្តិ)</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-300">
+              <i class="fa-solid fa-check text-emerald-400 text-[10px]"></i>
+              <span>XAUUSD & BTCUSD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="rounded-xl p-4 bg-rose-500/10 border border-rose-500/30">
+          <div class="flex items-start gap-2 mb-2">
+            <i class="fa-solid fa-triangle-exclamation text-rose-400 mt-0.5"></i>
+            <p class="text-xs font-bold text-rose-300 uppercase tracking-wider">ការជូនដំណឹងសំខាន់</p>
+          </div>
+          <p class="text-xs text-rose-200/90 leading-relaxed">
+            យើងមិនធានាថា Winrate នឹងឈានដល់ 100% នោះទេ ។ ការជួញដូរតែងតែមានហានិភ័យ ។ សូមប្រើប្រាស់ដោយការយល់ដឹង និងគ្រប់គ្រងដើមទុនឱ្យបានត្រឹមត្រូវ ។
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer Button -->
+      <div class="p-5 pt-0 shrink-0">
+        <button id="closeAboutModalBtn" type="button" class="w-full min-h-[48px] py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/30 transition-all active:scale-95">
+          <i class="fa-solid fa-heart"></i>
+          <span>អរគុណសម្រាប់ការគាំទ្រ</span>
         </button>
       </div>
     </div>
@@ -1027,10 +1170,13 @@
       autoSelectXAUUSD: document.getElementById("autoSelectXAUUSD"),
       autoSelectBTCUSD: document.getElementById("autoSelectBTCUSD"),
       
-      // 🚨 EA Elements
       eaBtn: document.getElementById("eaBtn"),
       eaModal: document.getElementById("eaModal"),
       closeEaModalBtn: document.getElementById("closeEaModalBtn"),
+      
+      aboutBtn: document.getElementById("aboutBtn"),
+      aboutModal: document.getElementById("aboutModal"),
+      closeAboutModalBtn: document.getElementById("closeAboutModalBtn"),
       
       tabXAUUSD: document.getElementById("tabXAUUSD"),
       tabBTCUSD: document.getElementById("tabBTCUSD"),
@@ -2149,7 +2295,6 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
     el.autoSignalSymbolModal.addEventListener("click", (e) => { if (e.target === el.autoSignalSymbolModal) closeAutoSignalModal(); });
     el.startAutoSignalBtn.addEventListener("click", startAutoSignalWithSymbols);
 
-    // 🚨 EA Button - Show Coming Soon Modal
     el.eaBtn.addEventListener("click", () => {
       el.menuDropdown.classList.remove("active");
       el.eaModal.classList.remove("hidden");
@@ -2161,6 +2306,19 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
 
     el.eaModal.addEventListener("click", (e) => {
       if (e.target === el.eaModal) el.eaModal.classList.add("hidden");
+    });
+
+    el.aboutBtn.addEventListener("click", () => {
+      el.menuDropdown.classList.remove("active");
+      el.aboutModal.classList.remove("hidden");
+    });
+
+    el.closeAboutModalBtn.addEventListener("click", () => {
+      el.aboutModal.classList.add("hidden");
+    });
+
+    el.aboutModal.addEventListener("click", (e) => {
+      if (e.target === el.aboutModal) el.aboutModal.classList.add("hidden");
     });
 
     el.tabXAUUSD.addEventListener("click", () => switchSymbol("XAUUSD"));
