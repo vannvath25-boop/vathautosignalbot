@@ -163,11 +163,9 @@
     <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/90 backdrop-blur-xl pt-safe">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="relative shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-600 p-[1px] shadow-lg shadow-amber-500/20">
-            <div class="w-full h-full bg-[#0B1120] rounded-[11px] flex items-center justify-center">
-              <i class="fa-solid fa-chart-line text-amber-400 text-base sm:text-lg"></i>
-            </div>
-            <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#070B14] animate-pulse"></span>
+          <!-- 🚨 Logo Banner ពិតប្រាកដ -->
+          <div class="relative shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-amber-500/30 shadow-lg shadow-amber-500/20">
+            <img src="https://i.postimg.cc/3RFf3HcF/Vath-Auto-Signal-Gold-Trading-Banner.png" alt="VATH Logo" class="w-full h-full object-cover" />
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
@@ -780,21 +778,21 @@
         <div class="text-center">
           <p class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-3">បង្កើតឡើងដោយស្នាដៃ</p>
           <div class="grid grid-cols-3 gap-2">
-            <!-- 🚨 VATH ជាមួយរូបភាព -->
+            <!-- VATH -->
             <div class="rounded-xl p-3 bg-[#080D19] border border-indigo-500/30">
               <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-indigo-500/20 border border-indigo-400/40 overflow-hidden">
                 <img src="https://i.postimg.cc/c4mJ2fjg/photo-2026-12-06-00-49-28.jpg" alt="VATH" class="w-full h-full object-cover" />
               </div>
               <p class="text-xs font-bold text-white">VATH</p>
             </div>
-            <!-- 🚨 YATHY ជាមួយរូបភាព -->
+            <!-- YATHY -->
             <div class="rounded-xl p-3 bg-[#080D19] border border-purple-500/30">
               <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-purple-500/20 border border-purple-400/40 overflow-hidden">
                 <img src="https://i.postimg.cc/7hjVQGp8/photo-2026-12-07-09-43-30.jpg" alt="YATHY" class="w-full h-full object-cover" />
               </div>
               <p class="text-xs font-bold text-white">YATHY</p>
             </div>
-            <!-- 🚨 NARITH ជាមួយរូបភាព -->
+            <!-- NARITH -->
             <div class="rounded-xl p-3 bg-[#080D19] border border-pink-500/30">
               <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-pink-500/20 border border-pink-400/40 overflow-hidden">
                 <img src="https://i.postimg.cc/C5wBMFk7/photo-2026-12-07-09-46-19.jpg" alt="NARITH" class="w-full h-full object-cover" />
