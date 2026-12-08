@@ -163,7 +163,6 @@
     <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/90 backdrop-blur-xl pt-safe">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
-          <!-- 🚨 Logo Banner ពិតប្រាកដ -->
           <div class="relative shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-amber-500/30 shadow-lg shadow-amber-500/20">
             <img src="https://i.postimg.cc/3RFf3HcF/Vath-Auto-Signal-Gold-Trading-Banner.png" alt="VATH Logo" class="w-full h-full object-cover" />
           </div>
@@ -778,21 +777,21 @@
         <div class="text-center">
           <p class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-3">បង្កើតឡើងដោយស្នាដៃ</p>
           <div class="grid grid-cols-3 gap-2">
-            <!-- VATH -->
+            <!-- VATH ជាមួយរូបភាព -->
             <div class="rounded-xl p-3 bg-[#080D19] border border-indigo-500/30">
               <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-indigo-500/20 border border-indigo-400/40 overflow-hidden">
                 <img src="https://i.postimg.cc/c4mJ2fjg/photo-2026-12-06-00-49-28.jpg" alt="VATH" class="w-full h-full object-cover" />
               </div>
               <p class="text-xs font-bold text-white">VATH</p>
             </div>
-            <!-- YATHY -->
+            <!-- YATHY ជាមួយរូបភាព -->
             <div class="rounded-xl p-3 bg-[#080D19] border border-purple-500/30">
               <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-purple-500/20 border border-purple-400/40 overflow-hidden">
                 <img src="https://i.postimg.cc/7hjVQGp8/photo-2026-12-07-09-43-30.jpg" alt="YATHY" class="w-full h-full object-cover" />
               </div>
               <p class="text-xs font-bold text-white">YATHY</p>
             </div>
-            <!-- NARITH -->
+            <!-- NARITH ជាមួយរូបភាព -->
             <div class="rounded-xl p-3 bg-[#080D19] border border-pink-500/30">
               <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-pink-500/20 border border-pink-400/40 overflow-hidden">
                 <img src="https://i.postimg.cc/C5wBMFk7/photo-2026-12-07-09-46-19.jpg" alt="NARITH" class="w-full h-full object-cover" />
@@ -1794,7 +1793,7 @@ CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
     });
 
     // =========================================================================
-    // 9. ICT CORE: FVG DETECTION
+    // 9. ICT CORE: FVG, ORDER BLOCK, LIQUIDITY & SWEEP DETECTION
     // =========================================================================
     function calculateATR(candles, period = 14) {
       if (candles.length < period + 1) return 0;
@@ -1843,6 +1842,208 @@ CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
         }
       }
       return gaps.filter(g => !g.mitigated);
+    }
+
+    function detectOrderBlocks(candles, atr) {
+      const obs = [];
+      if (!candles || candles.length < 5) return obs;
+      
+      const isBullish = (i) => {
+        const candle = candles[i];
+        const next1 = candles[i + 1];
+        const next2 = candles[i + 2];
+        if (!next1 || !next2) return false;
+        const isDownCandle = candle.close < candle.open;
+        const strongMove = next1.close > next1.open && next2.close > next2.open;
+        const breaksHigh = next2.close > candle.high;
+        return isDownCandle && strongMove && breaksHigh;
+      };
+      
+      const isBearish = (i) => {
+        const candle = candles[i];
+        const next1 = candles[i + 1];
+        const next2 = candles[i + 2];
+        if (!next1 || !next2) return false;
+        const isUpCandle = candle.close > candle.open;
+        const strongMove = next1.close < next1.open && next2.close < next2.open;
+        const breaksLow = next2.close < candle.low;
+        return isUpCandle && strongMove && breaksLow;
+      };
+
+      for (let i = 1; i < candles.length - 2; i++) {
+        const candle = candles[i];
+        const bodySize = Math.abs(candle.close - candle.open);
+        
+        if (bodySize < atr * 0.3) continue;
+
+        if (isBullish(i)) {
+          obs.push({
+            type: "bullish",
+            top: candle.high,
+            bottom: candle.low,
+            midpoint: (candle.high + candle.low) / 2,
+            startIndex: i,
+            mitigated: false
+          });
+        }
+        if (isBearish(i)) {
+          obs.push({
+            type: "bearish",
+            top: candle.high,
+            bottom: candle.low,
+            midpoint: (candle.high + candle.low) / 2,
+            startIndex: i,
+            mitigated: false
+          });
+        }
+      }
+
+      for (const ob of obs) {
+        for (let j = ob.startIndex + 3; j < candles.length; j++) {
+          const candle = candles[j];
+          if (ob.type === "bullish") {
+            if (candle.low <= ob.bottom) { ob.mitigated = true; break; }
+          } else {
+            if (candle.high >= ob.top) { ob.mitigated = true; break; }
+          }
+        }
+      }
+
+      return obs.filter(ob => !ob.mitigated);
+    }
+
+    function detectLiquidity(candles, atr) {
+      const liquidityLevels = { bsl: [], ssl: [] };
+      if (!candles || candles.length < 10) return liquidityLevels;
+
+      // Find swing highs and lows
+      const swingHighs = [];
+      const swingLows = [];
+
+      for (let i = 2; i < candles.length - 2; i++) {
+        const current = candles[i];
+        const prev1 = candles[i - 1];
+        const prev2 = candles[i - 2];
+        const next1 = candles[i + 1];
+        const next2 = candles[i + 2];
+
+        // Swing High: Higher than 2 candles on each side
+        if (current.high > prev1.high && current.high > prev2.high && current.high > next1.high && current.high > next2.high) {
+          swingHighs.push({ price: current.high, index: i, type: "swingHigh" });
+        }
+
+        // Swing Low: Lower than 2 candles on each side
+        if (current.low < prev1.low && current.low < prev2.low && current.low < next1.low && current.low < next2.low) {
+          swingLows.push({ price: current.low, index: i, type: "swingLow" });
+        }
+      }
+
+      // Find Equal Highs (BSL) and Equal Lows (SSL) with tolerance
+      const tolerance = atr * 0.05; // 5% of ATR as tolerance
+      
+      for (let i = 0; i < swingHighs.length; i++) {
+        for (let j = i + 1; j < swingHighs.length; j++) {
+          if (Math.abs(swingHighs[i].price - swingHighs[j].price) <= tolerance) {
+            liquidityLevels.bsl.push({
+              price: Math.max(swingHighs[i].price, swingHighs[j].price),
+              type: "equalHighs",
+              startIndex: swingHighs[i].index,
+              endIndex: swingHighs[j].index,
+              swept: false
+            });
+          }
+        }
+      }
+
+      for (let i = 0; i < swingLows.length; i++) {
+        for (let j = i + 1; j < swingLows.length; j++) {
+          if (Math.abs(swingLows[i].price - swingLows[j].price) <= tolerance) {
+            liquidityLevels.ssl.push({
+              price: Math.min(swingLows[i].price, swingLows[j].price),
+              type: "equalLows",
+              startIndex: swingLows[i].index,
+              endIndex: swingLows[j].index,
+              swept: false
+            });
+          }
+        }
+      }
+
+      // Check if liquidity has been swept (broken by subsequent candles)
+      const lastIndex = candles.length - 1;
+
+      for (const bsl of liquidityLevels.bsl) {
+        for (let k = bsl.endIndex + 1; k <= lastIndex; k++) {
+          if (candles[k].high > bsl.price) { bsl.swept = true; break; }
+        }
+      }
+
+      for (const ssl of liquidityLevels.ssl) {
+        for (let k = ssl.endIndex + 1; k <= lastIndex; k++) {
+          if (candles[k].low < ssl.price) { ssl.swept = true; break; }
+        }
+      }
+
+      // Filter out swept liquidity
+      liquidityLevels.bsl = liquidityLevels.bsl.filter(b => !b.swept);
+      liquidityLevels.ssl = liquidityLevels.ssl.filter(s => !s.swept);
+
+      return liquidityLevels;
+    }
+
+    // 🚨 NEW: Liquidity Sweep Detection
+    function detectLiquiditySweep(candles, atr, recentCandlesCount = 10) {
+      const sweeps = [];
+      if (!candles || candles.length < recentCandlesCount + 3) return sweeps;
+
+      const startIdx = Math.max(3, candles.length - recentCandlesCount);
+
+      // Identify potential sweep scenarios
+      for (let i = startIdx; i < candles.length - 1; i++) {
+        const current = candles[i];
+        const prev1 = candles[i - 1];
+        const prev2 = candles[i - 2];
+        const next1 = candles[i + 1];
+
+        // 🟢 Bullish Sweep: Sweep of a low + strong bullish rejection
+        // Condition: Current candle low < prev candle low, but closes above prev candle low
+        if (current.low < prev1.low && current.close > prev1.low) {
+          const sweepSize = prev1.low - current.low;
+          const bodySize = Math.abs(current.close - current.open);
+          
+          // Must be a meaningful sweep (larger than 10% ATR)
+          if (sweepSize > atr * 0.1 && bodySize > atr * 0.2) {
+            sweeps.push({
+              type: "bullish",
+              sweepPrice: current.low,
+              sweptLevel: prev1.low,
+              candleIndex: i,
+              strength: sweepSize > atr * 0.3 ? "strong" : "weak",
+              timestamp: Date.now()
+            });
+          }
+        }
+
+        // 🔴 Bearish Sweep: Sweep of a high + strong bearish rejection
+        // Condition: Current candle high > prev candle high, but closes below prev candle high
+        if (current.high > prev1.high && current.close < prev1.high) {
+          const sweepSize = current.high - prev1.high;
+          const bodySize = Math.abs(current.close - current.open);
+          
+          if (sweepSize > atr * 0.1 && bodySize > atr * 0.2) {
+            sweeps.push({
+              type: "bearish",
+              sweepPrice: current.high,
+              sweptLevel: prev1.high,
+              candleIndex: i,
+              strength: sweepSize > atr * 0.3 ? "strong" : "weak",
+              timestamp: Date.now()
+            });
+          }
+        }
+      }
+
+      return sweeps;
     }
 
     // =========================================================================
@@ -1947,14 +2148,40 @@ CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
         candles = state.liveData.candles;
       }
       
+      const atr = calculateATR(candles, 14);
       const activeFVG = detectFVG(candles, 0.0015);
+      const activeOB = detectOrderBlocks(candles, atr);
+      const liquidity = detectLiquidity(candles, atr);
+      const recentSweeps = detectLiquiditySweep(candles, atr, 15);
 
-      let fvgContext = "";
+      let structureContext = "";
       if (activeFVG.length > 0) {
         const fvgSummary = activeFVG.slice(0, 3).map(g => `${g.type.toUpperCase()} FVG: ${g.bottom.toFixed(2)} - ${g.top.toFixed(2)}`).join("; ");
-        fvgContext = `\n\n[FVG Data]: ${fvgSummary}`;
+        structureContext += `\n\n[FVG Data]: ${fvgSummary}`;
+      }
+      
+      if (activeOB.length > 0) {
+        const obSummary = activeOB.slice(0, 3).map(ob => `${ob.type.toUpperCase()} OB: ${ob.bottom.toFixed(2)} - ${ob.top.toFixed(2)}`).join("; ");
+        structureContext += `\n\n[Order Block Data]: ${obSummary}`;
+      }
+
+      if (liquidity.bsl.length > 0) {
+        const bslSummary = liquidity.bsl.slice(0, 3).map(l => `BSL @ ${l.price.toFixed(2)}`).join("; ");
+        structureContext += `\n\n[Buy-Side Liquidity (BSL) - Above Price]: ${bslSummary}`;
+      }
+      
+      if (liquidity.ssl.length > 0) {
+        const sslSummary = liquidity.ssl.slice(0, 3).map(l => `SSL @ ${l.price.toFixed(2)}`).join("; ");
+        structureContext += `\n\n[Sell-Side Liquidity (SSL) - Below Price]: ${sslSummary}`;
+      }
+
+      if (recentSweeps.length > 0) {
+        const sweepSummary = recentSweeps.slice(0, 3).map(s => 
+          `${s.type.toUpperCase()} SWEEP @ ${s.sweepPrice.toFixed(2)} (${s.strength}, swept level: ${s.sweptLevel.toFixed(2)})`
+        ).join("; ");
+        structureContext += `\n\n[Recent Liquidity Sweeps]: ${sweepSummary}`;
       } else {
-        fvgContext = `\n\n[FVG Data]: No active unmitigated FVGs detected.`;
+        structureContext += `\n\n[Recent Liquidity Sweeps]: No recent sweeps detected in last 15 candles.`;
       }
 
       let liveIndicatorContext = "";
@@ -1980,13 +2207,17 @@ CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
 ${liveIndicatorContext}
 
 1. MARKET STRUCTURE: Identify trend, BOS, CHoCH, Premium/Discount zone
-2. LIQUIDITY: Identify recent sweeps and next liquidity pool
-3. FAIR VALUE GAPS: ${fvgContext}
+2. LIQUIDITY: Identify recent sweeps and next liquidity pool (BSL/SSL)
+3. STRUCTURE:
+${structureContext}
 4. ENTRY/TP/SL RULES:
-   - Entry: At FVG that aligns with BOS + Liquidity sweep
-   - SL: Below swing low (BUY) / above swing high (SELL)
-   - TP1: Nearest liquidity (1.5R-2.5R)
-   - TP2: Next liquidity (3R-5R)
+   - Entry: At valid FVG or Order Block that aligns with BOS
+   - SL: Below swing low (BUY) / above swing high (SELL), NOT inside the FVG/OB
+   - TP1: Nearest liquidity (BSL for BUY, SSL for SELL) - aim 1.5R-2.5R
+   - TP2: Next major liquidity - aim 3R-5R
+   - If recent LIQUIDITY SWEEP occurred (Bullish Sweep at SSL → look for BUY; Bearish Sweep at BSL → look for SELL), it strengthens your signal
+   - For BUY: TP should be at BSL (Buy-Side Liquidity above current price)
+   - For SELL: TP should be at SSL (Sell-Side Liquidity below current price)
 
 Note: This is ${sym.displayName}. Price scale differs (Bitcoin 5-6 digits, Gold 4 digits).
 
