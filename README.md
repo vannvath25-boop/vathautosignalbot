@@ -172,12 +172,12 @@
                 VATH AUTO Signal
               </h1>
               <span id="symbolBadge" class="inline-flex shrink-0 items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                <i class="fa-solid fa-coins text-[9px]"></i> XAUUSD
+                <i class="fa-solid fa-coins text-[9px]"></i> XAUUSDv5
               </span>
             </div>
             <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-400 truncate flex items-center gap-1.5">
               <i class="fa-solid fa-microchip text-amber-400/80 text-[10px] shrink-0"></i>
-              <span class="truncate">ប្រព័ន្ធ AI Gemini វិភាគទីផ្សារមាស & Bitcoin</span>
+              <span class="truncate">មានកាវិភាគដោយ AI ជាច្រើនក្នុងពេលតែមួយ</span>
             </p>
           </div>
         </div>
@@ -356,7 +356,7 @@
                 <div class="px-4 py-3 rounded-2xl bg-[#070B14]/95 border border-amber-400/50 shadow-2xl flex items-center gap-3">
                   <i class="fa-solid fa-atom fa-spin text-amber-400 text-xl shrink-0"></i>
                   <div>
-                    <p id="scanningTitle" class="text-xs sm:text-sm font-bold text-amber-300">Gemini AI កំពុងវិភាគក្រាហ្វ...</p>
+                    <p id="scanningTitle" class="text-xs sm:text-sm font-bold text-amber-300"></p> AI កំពុងវិភាគក្រាហ្វ...</p>
                     <p id="scanningSub" class="text-[11px] text-slate-400">កំពុងស្វែងរក Trend, Liquidity, Entry, TP & SL</p>
                   </div>
                 </div>
@@ -378,7 +378,7 @@
               <button id="analyzeBtn" type="button"
                 class="relative w-full min-h-[54px] py-3.5 px-6 rounded-2xl font-extrabold text-sm sm:text-lg tracking-wide text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-all duration-200 flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed overflow-hidden">
                 <i id="analyzeBtnIcon" class="fa-solid fa-wand-magic-sparkles text-lg"></i>
-                <span id="analyzeBtnText">វិភាគទីផ្សារ (ANALYSIS)</span>
+                <span id="analyzeBtnText">(ANALYSIS)</span>
               </button>
             </div>
           </div>
@@ -387,7 +387,7 @@
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-brain text-amber-400"></i>
-                <h3 id="reasoningTitle" class="text-sm sm:text-base font-bold text-slate-100">ការវិភាគបច្ចេកទេសពី Gemini AI</h3>
+                <h3 id="reasoningTitle" class="text-sm sm:text-base font-bold text-slate-100">ការវិភាគបច្ចេកទេសពី AI</h3>
               </div>
               <span id="timestampBadge" class="text-[11px] font-mono text-slate-400">--:--:--</span>
             </div>
@@ -773,6 +773,16 @@
 
       <!-- Content -->
       <div class="p-5 sm:p-6 overflow-y-auto ios-scroll flex-1 space-y-5">
+        <!-- AI QP Feature: placed at the top so it is immediately visible in About -->
+        <!-- AI QP Feature -->
+        <button id="openAIQPBtn" type="button" class="w-full rounded-xl p-4 bg-gradient-to-r from-cyan-500/15 to-indigo-500/15 border border-cyan-400/40 hover:border-cyan-300/70 hover:from-cyan-500/20 hover:to-indigo-500/20 text-left transition-all">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-300"><i class="fa-solid fa-wand-magic-sparkles text-xl"></i></div>
+            <div class="flex-1 min-w-0"><p class="text-sm font-extrabold text-cyan-200">AI QP</p><p class="text-[11px] text-slate-400">Upload Chart · ICT Analysis · Draw Chart · Telegram</p></div>
+            <i class="fa-solid fa-chevron-right text-cyan-300"></i>
+          </div>
+        </button>
+
         <!-- Team Section -->
         <div class="text-center">
           <p class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-3">បង្កើតឡើងដោយស្នាដៃ</p>
@@ -895,6 +905,30 @@
           <i class="fa-solid fa-heart"></i>
           <span>អរគុណសម្រាប់ការគាំទ្រ</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI QP Chart Analysis Page -->
+  <div id="aiqpPage" class="hidden fixed inset-0 z-[80] bg-[#070B14] overflow-y-auto">
+    <div class="max-w-5xl mx-auto min-h-full p-4 sm:p-6 pb-10">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <button id="aiqpBackBtn" type="button" class="min-h-[42px] px-3 rounded-xl bg-slate-800 border border-white/10 text-slate-200 flex items-center gap-2"><i class="fa-solid fa-arrow-left"></i><span>ត្រឡប់ទៅ About</span></button>
+        <div class="text-right"><h2 class="text-xl font-black text-cyan-300">AI QP</h2><p class="text-[10px] text-slate-500">ICT Chart Vision & Annotation</p></div>
+      </div>
+      <div class="glass-panel rounded-2xl border border-cyan-500/25 p-4 sm:p-5 space-y-4">
+        <div><h3 class="font-bold text-white">បញ្ចូលរូបភាពក្រាហ្វ</h3><p class="text-xs text-slate-400 mt-1">Upload រូបភាព TradingView ឬ MT5 ដើម្បីឱ្យ AI ពិនិត្យ និងគូសសញ្ញាលើក្រាហ្វ។</p></div>
+        <input id="aiqpFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+        <button id="aiqpChooseBtn" type="button" class="w-full min-h-[54px] rounded-xl border border-dashed border-cyan-400/50 bg-cyan-500/5 text-cyan-200 font-semibold flex items-center justify-center gap-2"><i class="fa-regular fa-image"></i> ជ្រើសរើសរូបភាពក្រាហ្វ</button>
+        <div id="aiqpPreviewWrap" class="hidden rounded-xl overflow-hidden border border-white/10 bg-black/30"><canvas id="aiqpCanvas" class="block w-full h-auto"></canvas></div>
+        <div id="aiqpPlaceholder" class="rounded-xl min-h-[170px] border border-white/10 bg-[#080D19] flex flex-col items-center justify-center text-slate-500 gap-2"><i class="fa-solid fa-chart-candlestick text-4xl"></i><span class="text-xs">រូបភាពវិភាគនឹងបង្ហាញនៅទីនេះ</span></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="aiqpAnalyzeBtn" type="button" disabled class="min-h-[50px] rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 disabled:opacity-40 text-white font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-brain"></i><span>AI វិភាគ និងគូសក្រាហ្វ</span></button>
+          <button id="aiqpSendBtn" type="button" disabled class="min-h-[50px] rounded-xl bg-sky-500/15 border border-sky-400/40 disabled:opacity-40 text-sky-200 font-bold flex items-center justify-center gap-2"><i class="fa-brands fa-telegram"></i><span>ផ្ញើរូបភាពទៅ Telegram</span></button>
+        </div>
+        <div id="aiqpStatus" class="text-xs text-slate-400" aria-live="polite">សូមជ្រើសរើសរូបភាពមុនចាប់ផ្តើមវិភាគ។</div>
+        <div id="aiqpAnalysis" class="hidden rounded-xl p-4 bg-[#080D19] border border-emerald-500/20 text-sm text-slate-200 whitespace-pre-wrap leading-relaxed"></div>
+        <p class="text-[10px] text-rose-300/80">ចំណាំ៖ ការគូសក្រាហ្វ និងការវិភាគ AI អាចមានកំហុស។ សូមពិនិត្យកម្រិតតម្លៃដោយខ្លួនឯង មុនធ្វើការជួញដូរ។</p>
       </div>
     </div>
   </div>
@@ -1174,6 +1208,12 @@
       aboutBtn: document.getElementById("aboutBtn"),
       aboutModal: document.getElementById("aboutModal"),
       closeAboutModalBtn: document.getElementById("closeAboutModalBtn"),
+      openAIQPBtn: document.getElementById("openAIQPBtn"), aiqpPage: document.getElementById("aiqpPage"),
+      aiqpBackBtn: document.getElementById("aiqpBackBtn"), aiqpFileInput: document.getElementById("aiqpFileInput"),
+      aiqpChooseBtn: document.getElementById("aiqpChooseBtn"), aiqpCanvas: document.getElementById("aiqpCanvas"),
+      aiqpPreviewWrap: document.getElementById("aiqpPreviewWrap"), aiqpPlaceholder: document.getElementById("aiqpPlaceholder"),
+      aiqpAnalyzeBtn: document.getElementById("aiqpAnalyzeBtn"), aiqpSendBtn: document.getElementById("aiqpSendBtn"),
+      aiqpStatus: document.getElementById("aiqpStatus"), aiqpAnalysis: document.getElementById("aiqpAnalysis"),
       
       tabXAUUSD: document.getElementById("tabXAUUSD"),
       tabBTCUSD: document.getElementById("tabBTCUSD"),
@@ -1354,12 +1394,12 @@
         
         const currentPrice = parseFloat(priceData.price);
         
-        const candlesRes = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym.twelveDataSymbol)}&interval=15min&outputsize=100&apikey=${state.twelveDataKey}`);
+        const candlesRes = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym.twelveDataSymbol)}&interval=15min&outputsize=5000&timezone=UTC&apikey=${state.twelveDataKey}`);
         const candlesData = await candlesRes.json();
         
         if (candlesData.status !== "error" && candlesData.values) {
           const candles = candlesData.values.map(v => ({
-            open: parseFloat(v.open), high: parseFloat(v.high), low: parseFloat(v.low), close: parseFloat(v.close)
+            open: parseFloat(v.open), high: parseFloat(v.high), low: parseFloat(v.low), close: parseFloat(v.close), time: v.datetime || v.date || null
           })).reverse();
           
           const rsi = calculateRSI(candles, 14);
@@ -1389,12 +1429,12 @@
         if (priceData.status === "error" || !priceData.price) return null;
         
         const currentPrice = parseFloat(priceData.price);
-        const candlesRes = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym.twelveDataSymbol)}&interval=15min&outputsize=100&apikey=${state.twelveDataKey}`);
+        const candlesRes = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym.twelveDataSymbol)}&interval=15min&outputsize=5000&timezone=UTC&apikey=${state.twelveDataKey}`);
         const candlesData = await candlesRes.json();
         
         if (candlesData.status !== "error" && candlesData.values) {
           const candles = candlesData.values.map(v => ({
-            open: parseFloat(v.open), high: parseFloat(v.high), low: parseFloat(v.low), close: parseFloat(v.close)
+            open: parseFloat(v.open), high: parseFloat(v.high), low: parseFloat(v.low), close: parseFloat(v.close), time: v.datetime || v.date || null
           })).reverse();
           
           const rsi = calculateRSI(candles, 14);
@@ -1600,6 +1640,8 @@
           }
           
           const activeFVG = detectFVG(liveData.candles, 0.0015);
+          const ictEngine = calculateICTFramework(liveData.candles);
+          const ictContext = formatICTContext(ictEngine);
           let fvgContext = "";
           if (activeFVG.length > 0) {
             const fvgSummary = activeFVG.slice(0, 3).map(g => `${g.type.toUpperCase()} FVG: ${g.bottom.toFixed(2)} - ${g.top.toFixed(2)}`).join("; ");
@@ -1622,13 +1664,16 @@
           const prompt = `You are an expert ICT analyst. Analyze ${sym.displayName} (${sym.fullName}) using this data:
 ${liveIndicatorContext}
 ${fvgContext}
+${ictContext}
 
-Provide a trading signal based on:
+Provide a trading signal based on the deterministic ICT engine first, then use indicators only as secondary confirmation:
 1. Price vs EMA20/EMA50 (trend direction)
 2. RSI (overbought >70, oversold <30)
 3. MACD (bullish/bearish momentum)
 4. FVG zones (entry points)
 5. Market structure
+6. BOS/CHoCH/MSS, Premium/Discount, displacement, liquidity sweep and POI confluence from the ICT engine
+7. If engine direction is NEUTRAL or score < 65, return NEUTRAL. Never invent a confirmed structure event. If engine has valid Entry/SL/TP liquidity levels, use them as primary levels.
 
 Entry: At FVG or current price
 SL: Below swing low (BUY) / above swing high (SELL)
@@ -1637,7 +1682,7 @@ TP2: Next liquidity (3R-5R)
 
 ${langInstruction}
 Return ONLY raw JSON:
-{"signal":"BUY|SELL|NEUTRAL","entry":0,"entry2":null,"tp":0,"tp2":null,"sl":0,"winrate":75,"reasoning":"..."}
+{"signal":"BUY|SELL|NEUTRAL","entry":0,"entry2":null,"tp":0,"tp2":null,"sl":0,"winrate":0,"reasoning":"..."}
 
 CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
 
@@ -1648,6 +1693,17 @@ CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
             
             const parsed = JSON.parse(cleanGeminiOutput(rawText));
             parsed.symbol = symbolName;
+            parsed.ictScore = ictEngine.score;
+            parsed.winrate = 0; // No backtest: never present an invented win probability.
+            if (ictEngine.direction === "NEUTRAL" || ictEngine.score < 65 || parsed.signal !== ictEngine.direction || ictEngine.entry == null || ictEngine.sl == null) {
+              parsed.signal = "NEUTRAL";
+              parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km" ? ` | មិនមានសញ្ញា ICT គ្រប់លក្ខខណ្ឌទេ (ពិន្ទុ ${ictEngine.score}/100)។` : ` | ICT rules not fully aligned (score ${ictEngine.score}/100).`);
+            } else {
+              parsed.entry = ictEngine.entry;
+              parsed.sl = ictEngine.sl;
+              if (ictEngine.tp != null) parsed.tp = ictEngine.tp;
+              parsed.reasoning = (parsed.reasoning || "") + ` | ICT rule score ${ictEngine.score}/100.`;
+            }
             
             if (state.currentSymbol === symbolName) {
               renderSignalResult(parsed);
@@ -1793,7 +1849,7 @@ CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
     });
 
     // =========================================================================
-    // 9. ICT CORE: FVG, ORDER BLOCK, LIQUIDITY & SWEEP DETECTION
+    // 9. ICT CORE: STRUCTURE, FVG, ORDER BLOCK, LIQUIDITY & SWEEP DETECTION
     // =========================================================================
     function calculateATR(candles, period = 14) {
       if (candles.length < period + 1) return 0;
@@ -1991,59 +2047,210 @@ CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
       return liquidityLevels;
     }
 
-    // 🚨 NEW: Liquidity Sweep Detection
+    // Liquidity sweep must run beyond a previously confirmed pool and close back through it.
     function detectLiquiditySweep(candles, atr, recentCandlesCount = 10) {
-      const sweeps = [];
-      if (!candles || candles.length < recentCandlesCount + 3) return sweeps;
-
-      const startIdx = Math.max(3, candles.length - recentCandlesCount);
-
-      // Identify potential sweep scenarios
-      for (let i = startIdx; i < candles.length - 1; i++) {
-        const current = candles[i];
-        const prev1 = candles[i - 1];
-        const prev2 = candles[i - 2];
-        const next1 = candles[i + 1];
-
-        // 🟢 Bullish Sweep: Sweep of a low + strong bullish rejection
-        // Condition: Current candle low < prev candle low, but closes above prev candle low
-        if (current.low < prev1.low && current.close > prev1.low) {
-          const sweepSize = prev1.low - current.low;
-          const bodySize = Math.abs(current.close - current.open);
-          
-          // Must be a meaningful sweep (larger than 10% ATR)
-          if (sweepSize > atr * 0.1 && bodySize > atr * 0.2) {
-            sweeps.push({
-              type: "bullish",
-              sweepPrice: current.low,
-              sweptLevel: prev1.low,
-              candleIndex: i,
-              strength: sweepSize > atr * 0.3 ? "strong" : "weak",
-              timestamp: Date.now()
-            });
-          }
+      const sweeps=[];
+      if(!candles||candles.length<12||!atr)return sweeps;
+      const start=Math.max(5,candles.length-recentCandlesCount);
+      for(let i=start;i<candles.length;i++){
+        const c=candles[i], prior=candles.slice(Math.max(0,i-40),i);
+        const highs=[],lows=[];
+        for(let j=2;j<prior.length-2;j++){
+          const x=prior[j];
+          if(x.high>prior[j-1].high&&x.high>prior[j-2].high&&x.high>prior[j+1].high&&x.high>prior[j+2].high)highs.push(x.high);
+          if(x.low<prior[j-1].low&&x.low<prior[j-2].low&&x.low<prior[j+1].low&&x.low<prior[j+2].low)lows.push(x.low);
         }
-
-        // 🔴 Bearish Sweep: Sweep of a high + strong bearish rejection
-        // Condition: Current candle high > prev candle high, but closes below prev candle high
-        if (current.high > prev1.high && current.close < prev1.high) {
-          const sweepSize = current.high - prev1.high;
-          const bodySize = Math.abs(current.close - current.open);
-          
-          if (sweepSize > atr * 0.1 && bodySize > atr * 0.2) {
-            sweeps.push({
-              type: "bearish",
-              sweepPrice: current.high,
-              sweptLevel: prev1.high,
-              candleIndex: i,
-              strength: sweepSize > atr * 0.3 ? "strong" : "weak",
-              timestamp: Date.now()
-            });
-          }
+        const targetHigh=highs.filter(v=>c.high>v&&c.close<v).sort((a,b)=>b-a)[0];
+        const targetLow=lows.filter(v=>c.low<v&&c.close>v).sort((a,b)=>a-b)[0];
+        const body=Math.abs(c.close-c.open);
+        if(targetLow!=null&&c.low<targetLow&&c.close>targetLow&&body>=atr*.15){
+          const size=targetLow-c.low;
+          sweeps.push({type:'bullish',sweepPrice:c.low,sweptLevel:targetLow,candleIndex:i,strength:size>=atr*.3?'strong':'moderate',timestamp:c.time||null});
+        }
+        if(targetHigh!=null&&c.high>targetHigh&&c.close<targetHigh&&body>=atr*.15){
+          const size=c.high-targetHigh;
+          sweeps.push({type:'bearish',sweepPrice:c.high,sweptLevel:targetHigh,candleIndex:i,strength:size>=atr*.3?'strong':'moderate',timestamp:c.time||null});
         }
       }
-
       return sweeps;
+    }
+
+    // ICT helpers: timestamp-aware sessions, HTF aggregation, dealing ranges and PD arrays.
+    function parseCandleTime(c) {
+      if (!c || !c.time) return null;
+      const d = new Date(c.time);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function aggregateCandles(candles, minutes) {
+      const bucketMs = minutes * 60000, out = [], map = new Map();
+      for (const c of candles || []) {
+        const d = parseCandleTime(c);
+        if (!d) continue;
+        const key = Math.floor(d.getTime() / bucketMs) * bucketMs;
+        let b = map.get(key);
+        if (!b) { b = { open:c.open, high:c.high, low:c.low, close:c.close, time:new Date(key).toISOString(), count:0 }; map.set(key,b); }
+        b.high = Math.max(b.high,c.high); b.low = Math.min(b.low,c.low); b.close = c.close; b.count++;
+      }
+      for (const [k,v] of [...map.entries()].sort((a,b)=>a[0]-b[0])) out.push(v);
+      return out;
+    }
+
+    function structureBias(candles) {
+      if (!candles || candles.length < 12) return {bias:'unavailable', lastHigh:null, lastLow:null};
+      const highs=[], lows=[];
+      for (let i=2;i<candles.length-2;i++) {
+        const c=candles[i];
+        if (c.high>candles[i-1].high && c.high>candles[i-2].high && c.high>candles[i+1].high && c.high>candles[i+2].high) highs.push({price:c.high,index:i});
+        if (c.low<candles[i-1].low && c.low<candles[i-2].low && c.low<candles[i+1].low && c.low<candles[i+2].low) lows.push({price:c.low,index:i});
+      }
+      if (highs.length<2 || lows.length<2) return {bias:'neutral',lastHigh:highs.at(-1)||null,lastLow:lows.at(-1)||null};
+      const h1=highs.at(-1), h0=highs.at(-2), l1=lows.at(-1), l0=lows.at(-2);
+      const bias=h1.price>h0.price && l1.price>l0.price ? 'bullish' : h1.price<h0.price && l1.price<l0.price ? 'bearish' : 'neutral';
+      return {bias,lastHigh:h1,lastLow:l1};
+    }
+
+    function getICTSessions(candle) {
+      const d=parseCandleTime(candle);
+      if (!d) return {available:false,session:'unavailable',killZone:false,silverBullet:false,nyTime:null};
+      const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);
+      const h=Number(parts.find(x=>x.type==='hour')?.value), m=Number(parts.find(x=>x.type==='minute')?.value), t=h*60+m;
+      const inRange=(a,b)=>t>=a && t<b;
+      const london=inRange(120,300), nyAm=inRange(420,600), nyPm=inRange(840,900);
+      const session=london?'London Kill Zone':nyAm?'New York AM Kill Zone':nyPm?'New York PM':'Outside primary Kill Zones';
+      const silverBullet=inRange(180,240)||inRange(600,660)||inRange(840,900);
+      return {available:true,session,killZone:london||nyAm||nyPm,silverBullet,nyTime:`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`};
+    }
+
+    function getPeriodLiquidity(candles) {
+      const rows=(candles||[]).map(c=>({c,d:parseCandleTime(c)})).filter(x=>x.d);
+      if (!rows.length) return {pdh:null,pdl:null,pwh:null,pwl:null,asiaHigh:null,asiaLow:null};
+      const keyDay=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+      const days=new Map();
+      for (const x of rows) { const k=keyDay(x.d); if(!days.has(k)) days.set(k,{high:-Infinity,low:Infinity}); const v=days.get(k); v.high=Math.max(v.high,x.c.high); v.low=Math.min(v.low,x.c.low); }
+      const dayKeys=[...days.keys()].sort();
+      const prev=dayKeys.length>1?days.get(dayKeys.at(-2)):null;
+      const lastDay=dayKeys.at(-1);
+      const latestDate=rows.at(-1).d;
+      const latestNYHour=Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(latestDate));
+      const asiaDate=new Date(latestDate); if(latestNYHour<5) asiaDate.setDate(asiaDate.getDate()-1);
+      const asiaDay=keyDay(asiaDate);
+      const weekKey=d=>{const z=new Date(d); const day=(z.getUTCDay()+6)%7; z.setUTCDate(z.getUTCDate()-day); return z.toISOString().slice(0,10);};
+      const weeks=new Map();
+      for(const x of rows){const k=weekKey(x.d);if(!weeks.has(k))weeks.set(k,{high:-Infinity,low:Infinity});const v=weeks.get(k);v.high=Math.max(v.high,x.c.high);v.low=Math.min(v.low,x.c.low);}
+      const weekKeys=[...weeks.keys()].sort(), prevWeek=weekKeys.length>1?weeks.get(weekKeys.at(-2)):null;
+      const asia=rows.filter(x=>keyDay(x.d)===asiaDay && Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(x.d))>=20);
+      // Approximate ICT Asian range from 20:00 New York time onward; missing candles remain unavailable.
+      const asiaHigh=asia.length?Math.max(...asia.map(x=>x.c.high)):null, asiaLow=asia.length?Math.min(...asia.map(x=>x.c.low)):null;
+      return {pdh:prev?.high??null,pdl:prev?.low??null,pwh:prevWeek?.high??null,pwl:prevWeek?.low??null,asiaHigh,asiaLow};
+    }
+
+    function detectOTE(candles, bias, atr) {
+      const swings=[];
+      for(let i=2;i<candles.length-2;i++){
+        const c=candles[i];
+        if(c.high>candles[i-1].high&&c.high>candles[i-2].high&&c.high>candles[i+1].high&&c.high>candles[i+2].high) swings.push({type:'high',price:c.high,index:i});
+        if(c.low<candles[i-1].low&&c.low<candles[i-2].low&&c.low<candles[i+1].low&&c.low<candles[i+2].low) swings.push({type:'low',price:c.low,index:i});
+      }
+      if(swings.length<2) return null;
+      const a=swings.at(-2), b=swings.at(-1), last=candles.at(-1);
+      if(bias==='bullish' && a.type==='low' && b.type==='high') {
+        const range=b.price-a.price, low=b.price-range*.79, high=b.price-range*.62;
+        return {direction:'bullish',low,high,mid:(low+high)/2,valid:last.close>=low-atr*.25&&last.close<=high+atr*.25,from:a.price,to:b.price};
+      }
+      if(bias==='bearish' && a.type==='high' && b.type==='low') {
+        const range=a.price-b.price, low=b.price+range*.62, high=b.price+range*.79;
+        return {direction:'bearish',low,high,mid:(low+high)/2,valid:last.close>=low-atr*.25&&last.close<=high+atr*.25,from:a.price,to:b.price};
+      }
+      return null;
+    }
+
+    function detectAdvancedPD(candles, fvg, orderBlocks, atr) {
+      const last=candles.at(-1), ifvg=[];
+      // Inverse FVG: an existing gap is invalidated by a close through its far boundary.
+      for(let i=0;i<fvg.length;i++) {
+        const g=fvg[i];
+        const later=candles.slice(g.startIndex+2);
+        const invalid=later.some(c=>g.type==='bullish'?c.close<g.bottom:c.close>g.top);
+        if(invalid) ifvg.push({...g,type:g.type==='bullish'?'bearish':'bullish',kind:'IFVG'});
+      }
+      const bpr=[];
+      const bull=fvg.filter(x=>x.type==='bullish'), bear=fvg.filter(x=>x.type==='bearish');
+      for(const a of bull) for(const b of bear) { const low=Math.max(a.bottom,b.bottom), high=Math.min(a.top,b.top); if(high>low) bpr.push({low,high,mid:(low+high)/2}); }
+      const activeOB=orderBlocks.filter(x=>last.close>=x.bottom-atr*.5&&last.close<=x.top+atr*.5);
+      return {ifvg:ifvg.slice(-6),bpr:bpr.slice(-6),activeOB};
+    }
+
+    // ICT framework engine. Deterministic heuristics, not a claim of perfect interpretation.
+    function calculateICTFramework(candles) {
+      const empty={bias:'neutral',structure:'undetermined',bos:null,choch:null,mss:null,dealingRange:null,equilibrium:null,pdZone:'unknown',displacement:false,fvg:[],orderBlocks:[],bsl:[],ssl:[],sweeps:[],score:0,direction:'NEUTRAL',entry:null,sl:null,tp:null,checklist:[],mtf:{h1:'unavailable',h4:'unavailable',d1:'unavailable'},ote:null,sessions:{available:false},periodLiquidity:{},advancedPD:{ifvg:[],bpr:[],activeOB:[]},entryModel:'none'};
+      if(!Array.isArray(candles)||candles.length<30) return empty;
+      const atr=calculateATR(candles,14); if(!atr)return empty;
+      const last=candles.at(-1), prev=candles.at(-2);
+      const h1=aggregateCandles(candles,60), h4=aggregateCandles(candles,240), d1=aggregateCandles(candles,1440);
+      const mtf={h1:structureBias(h1).bias,h4:structureBias(h4).bias,d1:structureBias(d1).bias};
+      const swings=[];
+      for(let i=2;i<candles.length-2;i++){const c=candles[i];if(c.high>candles[i-1].high&&c.high>candles[i-2].high&&c.high>candles[i+1].high&&c.high>candles[i+2].high)swings.push({type:'high',price:c.high,index:i});if(c.low<candles[i-1].low&&c.low<candles[i-2].low&&c.low<candles[i+1].low&&c.low<candles[i+2].low)swings.push({type:'low',price:c.low,index:i});}
+      const highs=swings.filter(x=>x.type==='high'), lows=swings.filter(x=>x.type==='low');
+      const h1s=highs.at(-1), h0=highs.at(-2), l1=lows.at(-1), l0=lows.at(-2);
+      let priorBias='neutral'; if(h1s&&h0&&l1&&l0){if(h1s.price>h0.price&&l1.price>l0.price)priorBias='bullish';else if(h1s.price<h0.price&&l1.price<l0.price)priorBias='bearish';}
+      // Use most recent confirmed swing points as the local dealing range.
+      let rangeHigh=h1s?.price??Math.max(...candles.slice(-50).map(c=>c.high)), rangeLow=l1?.price??Math.min(...candles.slice(-50).map(c=>c.low));
+      if(rangeHigh<rangeLow)[rangeHigh,rangeLow]=[rangeLow,rangeHigh];
+      const eq=(rangeHigh+rangeLow)/2, pdZone=last.close>eq?'premium':last.close<eq?'discount':'equilibrium';
+      const displacement=Math.abs(last.close-last.open)>=atr*1.0 && (last.high-last.low)>=atr*1.2;
+      const breakHigh=!!h1s&&last.close>h1s.price, breakLow=!!l1&&last.close<l1.price;
+      const bos=breakHigh?'bullish BOS':breakLow?'bearish BOS':null;
+      const choch=priorBias==='bullish'&&breakLow?'bearish CHoCH':priorBias==='bearish'&&breakHigh?'bullish CHoCH':null;
+      const mss=displacement&&(breakHigh||breakLow)?(breakHigh?'bullish MSS':'bearish MSS'):null;
+      const fvg=detectFVG(candles,0.0005).slice(-12), orderBlocks=detectOrderBlocks(candles,atr).slice(-12), liq=detectLiquidity(candles,atr), sweeps=detectLiquiditySweep(candles,atr,20).slice(-8);
+      // Add unswept confirmed swing points to liquidity pools, not only equal highs/lows.
+      const lastIdx=candles.length-1;
+      for(const x of highs.slice(-8)) if(x.index<lastIdx-2&&!candles.slice(x.index+1).some(c=>c.high>x.price)) liq.bsl.push({price:x.price,type:'swingHigh',startIndex:x.index,swept:false});
+      for(const x of lows.slice(-8)) if(x.index<lastIdx-2&&!candles.slice(x.index+1).some(c=>c.low<x.price)) liq.ssl.push({price:x.price,type:'swingLow',startIndex:x.index,swept:false});
+      const bullishSweep=sweeps.some(x=>x.type==='bullish'), bearishSweep=sweeps.some(x=>x.type==='bearish');
+      const bullishPOI=[...fvg.filter(x=>x.type==='bullish'),...orderBlocks.filter(x=>x.type==='bullish')].filter(x=>last.close>=x.bottom-atr*.5&&last.close<=x.top+atr*.5);
+      const bearishPOI=[...fvg.filter(x=>x.type==='bearish'),...orderBlocks.filter(x=>x.type==='bearish')].filter(x=>last.close>=x.bottom-atr*.5&&last.close<=x.top+atr*.5);
+      const ote=detectOTE(candles,priorBias,atr), sessions=getICTSessions(last), periodLiquidity=getPeriodLiquidity(candles), advancedPD=detectAdvancedPD(candles,fvg,orderBlocks,atr);
+      if(periodLiquidity.pdh!=null&&!liq.bsl.some(x=>Math.abs(x.price-periodLiquidity.pdh)<atr*.03))liq.bsl.push({price:periodLiquidity.pdh,type:'PDH',swept:false});
+      if(periodLiquidity.pwh!=null&&!liq.bsl.some(x=>Math.abs(x.price-periodLiquidity.pwh)<atr*.03))liq.bsl.push({price:periodLiquidity.pwh,type:'PWH',swept:false});
+      if(periodLiquidity.pdl!=null&&!liq.ssl.some(x=>Math.abs(x.price-periodLiquidity.pdl)<atr*.03))liq.ssl.push({price:periodLiquidity.pdl,type:'PDL',swept:false});
+      if(periodLiquidity.pwl!=null&&!liq.ssl.some(x=>Math.abs(x.price-periodLiquidity.pwl)<atr*.03))liq.ssl.push({price:periodLiquidity.pwl,type:'PWL',swept:false});
+      if(periodLiquidity.asiaHigh!=null&&!liq.bsl.some(x=>Math.abs(x.price-periodLiquidity.asiaHigh)<atr*.03))liq.bsl.push({price:periodLiquidity.asiaHigh,type:'Asia High',swept:false});
+      if(periodLiquidity.asiaLow!=null&&!liq.ssl.some(x=>Math.abs(x.price-periodLiquidity.asiaLow)<atr*.03))liq.ssl.push({price:periodLiquidity.asiaLow,type:'Asia Low',swept:false});
+      let buy=0,sell=0;
+      if(priorBias==='bullish')buy+=12;if(priorBias==='bearish')sell+=12;
+      if(mtf.h4==='bullish')buy+=8;if(mtf.h4==='bearish')sell+=8;
+      if(mtf.h1==='bullish')buy+=6;if(mtf.h1==='bearish')sell+=6;
+      if(bos==='bullish BOS')buy+=12;if(bos==='bearish BOS')sell+=12;
+      if(choch==='bullish CHoCH')buy+=10;if(choch==='bearish CHoCH')sell+=10;
+      if(mss==='bullish MSS')buy+=10;if(mss==='bearish MSS')sell+=10;
+      if(bullishSweep)buy+=12;if(bearishSweep)sell+=12;
+      if(bullishPOI.length)buy+=10;if(bearishPOI.length)sell+=10;
+      if(pdZone==='discount')buy+=8;if(pdZone==='premium')sell+=8;
+      if(ote?.valid&&ote.direction==='bullish')buy+=8;if(ote?.valid&&ote.direction==='bearish')sell+=8;
+      if(sessions.killZone){if(last.close>last.open)buy+=3;else sell+=3;}
+      if(displacement&&last.close>last.open)buy+=4;if(displacement&&last.close<last.open)sell+=4;
+      const direction=buy>=65&&buy>sell?'BUY':sell>=65&&sell>buy?'SELL':'NEUTRAL', score=Math.max(buy,sell);
+      let entry=null,sl=null,tp=null,entryModel='none';
+      if(direction==='BUY'){
+        const zone=bullishPOI.at(-1); entry=ote?.valid&&ote.direction==='bullish'?ote.mid:zone?(zone.bottom+zone.top)/2:null;
+        const swing=lows.filter(x=>x.index<lastIdx).at(-1);sl=swing?swing.price-atr*.15:null;
+        tp=liq.bsl.filter(x=>x.price>last.close).sort((a,b)=>a.price-b.price)[0]?.price??(periodLiquidity.pdh>last.close?periodLiquidity.pdh:null);
+        if(bullishSweep&&mss==='bullish MSS'&&fvg.some(x=>x.type==='bullish'))entryModel='Sweep → MSS → Bullish FVG';
+      } else if(direction==='SELL'){
+        const zone=bearishPOI.at(-1);entry=ote?.valid&&ote.direction==='bearish'?ote.mid:zone?(zone.bottom+zone.top)/2:null;
+        const swing=highs.filter(x=>x.index<lastIdx).at(-1);sl=swing?swing.price+atr*.15:null;
+        tp=liq.ssl.filter(x=>x.price<last.close).sort((a,b)=>b.price-a.price)[0]?.price??(periodLiquidity.pdl<last.close?periodLiquidity.pdl:null);
+        if(bearishSweep&&mss==='bearish MSS'&&fvg.some(x=>x.type==='bearish'))entryModel='Sweep → MSS → Bearish FVG';
+      }
+      const checklist=[`Structure bias: ${priorBias}`,`HTF bias H1/H4/D1: ${mtf.h1}/${mtf.h4}/${mtf.d1}`,`BOS: ${bos||'not confirmed'}`,`CHoCH: ${choch||'not confirmed'}`,`MSS: ${mss||'not confirmed'}`,`Dealing range: ${rangeLow.toFixed(2)}-${rangeHigh.toFixed(2)}`,`EQ: ${eq.toFixed(2)}; ${pdZone}`,`OTE: ${ote?`${ote.low.toFixed(2)}-${ote.high.toFixed(2)} (${ote.valid?'in zone':'not in zone'})`:'unavailable'}`,`Session: ${sessions.session}; Silver Bullet: ${sessions.silverBullet?'yes':'no'}`,`Sweeps: ${sweeps.map(x=>x.type).join(',')||'none'}`,`PD Arrays: FVG ${fvg.length}, OB ${orderBlocks.length}, IFVG ${advancedPD.ifvg.length}, BPR ${advancedPD.bpr.length}`,`Period liquidity PDH/PDL/PWH/PWL: ${periodLiquidity.pdh??'N/A'}/${periodLiquidity.pdl??'N/A'}/${periodLiquidity.pwh??'N/A'}/${periodLiquidity.pwl??'N/A'}`,`Entry model: ${entryModel}`,`Confluence score: ${score}/100 (heuristic, NOT win rate)`];
+      return {bias:priorBias,structure:bos||priorBias,bos,choch,mss,dealingRange:{high:rangeHigh,low:rangeLow},equilibrium:eq,pdZone,displacement,fvg,orderBlocks,bsl:liq.bsl,ssl:liq.ssl,sweeps,score,direction,entry,sl,tp,checklist,mtf,ote,sessions,periodLiquidity,advancedPD,entryModel};
+    }
+
+    function formatICTContext(ict) {
+      const p=ict.periodLiquidity||{}, m=ict.mtf||{}, o=ict.ote, ss=ict.sessions||{};
+      return `\n[DETERMINISTIC ICT FRAMEWORK - rule-based candle analysis]\n- Bias: ${ict.bias}\n- MTF H1/H4/D1: ${m.h1||'N/A'} / ${m.h4||'N/A'} / ${m.d1||'N/A'}\n- Structure: ${ict.structure}\n- BOS: ${ict.bos||'none'}; CHoCH: ${ict.choch||'none'}; MSS: ${ict.mss||'none'}\n- Premium/Discount: ${ict.pdZone}; EQ: ${ict.equilibrium==null?'N/A':ict.equilibrium.toFixed(2)}\n- OTE: ${o?`${o.low.toFixed(2)}-${o.high.toFixed(2)} (${o.valid?'price in zone':'price outside zone'})`:'not available'}\n- Session: ${ss.session||'unavailable'}; Kill Zone: ${ss.killZone?'yes':'no'}; Silver Bullet: ${ss.silverBullet?'yes':'no'}\n- Displacement: ${ict.displacement?'confirmed':'not confirmed'}\n- Liquidity sweeps: ${ict.sweeps.map(x=>x.type).join(', ')||'none'}\n- PDH/PDL/PWH/PWL: ${p.pdh??'N/A'} / ${p.pdl??'N/A'} / ${p.pwh??'N/A'} / ${p.pwl??'N/A'}\n- PD Arrays: FVG ${ict.fvg.length}; OB ${ict.orderBlocks.length}; IFVG ${(ict.advancedPD?.ifvg||[]).length}; BPR ${(ict.advancedPD?.bpr||[]).length}\n- Entry model: ${ict.entryModel}\n- Rule-based setup: ${ict.direction}; confluence score ${ict.score}/100 (NOT win rate)\n- Engine levels: Entry ${ict.entry??'N/A'}, SL ${ict.sl??'N/A'}, TP liquidity ${ict.tp??'N/A'}\n- Checklist: ${ict.checklist.join(' | ')}`;
     }
 
     // =========================================================================
@@ -2153,8 +2360,9 @@ CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
       const activeOB = detectOrderBlocks(candles, atr);
       const liquidity = detectLiquidity(candles, atr);
       const recentSweeps = detectLiquiditySweep(candles, atr, 15);
+      const ictEngine = calculateICTFramework(candles);
 
-      let structureContext = "";
+      let structureContext = formatICTContext(ictEngine);
       if (activeFVG.length > 0) {
         const fvgSummary = activeFVG.slice(0, 3).map(g => `${g.type.toUpperCase()} FVG: ${g.bottom.toFixed(2)} - ${g.top.toFixed(2)}`).join("; ");
         structureContext += `\n\n[FVG Data]: ${fvgSummary}`;
@@ -2206,7 +2414,7 @@ CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
       const prompt = `You are an expert ICT (Inner Circle Trader) analyst. Analyze this ${sym.displayName} (${sym.fullName}) chart:
 ${liveIndicatorContext}
 
-1. MARKET STRUCTURE: Identify trend, BOS, CHoCH, Premium/Discount zone
+1. MARKET STRUCTURE: Use the deterministic candle-derived ICT engine below; do not claim BOS/CHoCH/MSS unless engine confirms it.
 2. LIQUIDITY: Identify recent sweeps and next liquidity pool (BSL/SSL)
 3. STRUCTURE:
 ${structureContext}
@@ -2218,6 +2426,8 @@ ${structureContext}
    - If recent LIQUIDITY SWEEP occurred (Bullish Sweep at SSL → look for BUY; Bearish Sweep at BSL → look for SELL), it strengthens your signal
    - For BUY: TP should be at BSL (Buy-Side Liquidity above current price)
    - For SELL: TP should be at SSL (Sell-Side Liquidity below current price)
+   - If deterministic ICT engine says NEUTRAL or score < 65, output NEUTRAL. Do not invent an ICT setup. If it provides Entry/SL/TP, use those as primary levels.
+   - Winrate must be 0 unless a real historical backtest result is supplied; confluence score is not winrate.
 
 Note: This is ${sym.displayName}. Price scale differs (Bitcoin 5-6 digits, Gold 4 digits).
 
@@ -2225,7 +2435,7 @@ ${langInstruction}
 ${languageWarning}
 
 Return ONLY raw JSON:
-{"signal":"BUY","entry":0,"entry2":null,"tp":0,"tp2":null,"sl":0,"winrate":82,"reasoning":"..."}
+{"signal":"BUY|SELL|NEUTRAL","entry":0,"entry2":null,"tp":0,"tp2":null,"sl":0,"winrate":0,"reasoning":"..."}
 
 CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
 
@@ -2261,6 +2471,15 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
           throw new Error(dict.toastJsonError);
         }
 
+        parsed.winrate = 0; // No verified backtest is implemented in this client.
+        if (ictEngine.direction === "NEUTRAL" || ictEngine.score < 65 || (parsed.signal || "").toUpperCase() !== ictEngine.direction || ictEngine.entry == null || ictEngine.sl == null) {
+          parsed.signal = "NEUTRAL";
+          parsed.entry = ""; parsed.entry2 = null; parsed.tp = ""; parsed.tp2 = null; parsed.sl = "";
+          parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km" ? ` | ប្រព័ន្ធ ICT មិនទាន់បញ្ជាក់ setup ទេ (ពិន្ទុ ${ictEngine.score}/100)។` : ` | ICT setup not confirmed (score ${ictEngine.score}/100).`);
+        } else {
+          parsed.entry = ictEngine.entry; parsed.sl = ictEngine.sl;
+          if (ictEngine.tp != null) parsed.tp = ictEngine.tp;
+        }
         const numEntry = parseFloat(parsed.entry);
         const numSL = parseFloat(parsed.sl);
         let numTP = parseFloat(parsed.tp);
@@ -2313,7 +2532,7 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
     function renderSignalResult(data) {
       const dir = (data.signal || "NEUTRAL").toUpperCase().trim();
       const entry1 = data.entry ?? "", entry2 = data.entry2 ?? "", tp1 = data.tp ?? "", tp2 = data.tp2 ?? "", sl = data.sl ?? "";
-      const winrate = Math.min(99, Math.max(1, Number(data.winrate) || 75));
+      const winrate = Math.min(100, Math.max(0, Number(data.winrate) || 0));
       const reason = data.reasoning || data.reason || "";
       state.lastSignal = { signal: dir, entry1, entry2, tp1, tp2, sl, winrate, reason, symbol: data.symbol || state.currentSymbol };
 
@@ -2548,6 +2767,117 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
 
     el.aboutModal.addEventListener("click", (e) => {
       if (e.target === el.aboutModal) el.aboutModal.classList.add("hidden");
+    });
+
+    // =========================================================================
+    // AI QP: independent chart upload, Gemini visual analysis, canvas annotation,
+    // and Telegram photo delivery. Uses existing Settings API credentials.
+    // =========================================================================
+    let aiqpSourceImage = null;
+    let aiqpAnnotatedBlob = null;
+    let aiqpReport = "";
+
+    el.openAIQPBtn.addEventListener("click", () => {
+      el.aboutModal.classList.add("hidden");
+      el.aiqpPage.classList.remove("hidden");
+      el.menuDropdown.classList.remove("active");
+    });
+    el.aiqpBackBtn.addEventListener("click", () => {
+      el.aiqpPage.classList.add("hidden");
+      el.aboutModal.classList.remove("hidden");
+    });
+    el.aiqpChooseBtn.addEventListener("click", () => el.aiqpFileInput.click());
+    el.aiqpFileInput.addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { showToast("សូមជ្រើសរើសរូបភាព PNG, JPG ឬ WEBP។", "warning"); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1600, scale = Math.min(1, maxW / img.width);
+          const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+          const base = document.createElement("canvas"); base.width = w; base.height = h;
+          base.getContext("2d").drawImage(img, 0, 0, w, h);
+          aiqpSourceImage = base;
+          aiqpAnnotatedBlob = null; aiqpReport = "";
+          const ctx = el.aiqpCanvas.getContext("2d"); el.aiqpCanvas.width = w; el.aiqpCanvas.height = h;
+          ctx.clearRect(0, 0, w, h); ctx.drawImage(base, 0, 0);
+          el.aiqpPreviewWrap.classList.remove("hidden"); el.aiqpPlaceholder.classList.add("hidden");
+          el.aiqpAnalyzeBtn.disabled = false; el.aiqpSendBtn.disabled = true;
+          el.aiqpAnalysis.classList.add("hidden"); el.aiqpStatus.textContent = `រូបភាពរួចរាល់ (${w} × ${h})។ ចុច AI វិភាគ ដើម្បីបន្ត។`;
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function aiqpDrawAnnotations(imageCanvas, annotations) {
+      const out = document.createElement("canvas"); out.width = imageCanvas.width; out.height = imageCanvas.height;
+      const ctx = out.getContext("2d"); ctx.drawImage(imageCanvas, 0, 0);
+      const W = out.width, H = out.height;
+      ctx.lineWidth = Math.max(2, Math.round(W / 500)); ctx.font = `bold ${Math.max(13, Math.round(W / 55))}px Arial`;
+      (Array.isArray(annotations) ? annotations : []).slice(0, 35).forEach(a => {
+        const x = Math.max(0, Math.min(1, Number(a.x) || 0)) * W;
+        const y = Math.max(0, Math.min(1, Number(a.y) || 0)) * H;
+        const x2 = Math.max(0, Math.min(1, Number(a.x2) || 0)) * W;
+        const y2 = Math.max(0, Math.min(1, Number(a.y2) || 0)) * H;
+        const color = a.color && /^#[0-9a-f]{6}$/i.test(a.color) ? a.color : "#22d3ee";
+        ctx.strokeStyle = color; ctx.fillStyle = color;
+        if (a.type === "line" || a.type === "arrow") {
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
+          if (a.type === "arrow") { const ang = Math.atan2(y2-y, x2-x), len = Math.max(10, W/65); ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-len*Math.cos(ang-.45),y2-len*Math.sin(ang-.45)); ctx.lineTo(x2-len*Math.cos(ang+.45),y2-len*Math.sin(ang+.45)); ctx.closePath(); ctx.fill(); }
+        } else if (a.type === "rect") {
+          const rw = Math.max(1, Math.abs(x2-x)), rh = Math.max(1, Math.abs(y2-y));
+          ctx.globalAlpha = .16; ctx.fillRect(Math.min(x,x2), Math.min(y,y2), rw, rh); ctx.globalAlpha = 1; ctx.strokeRect(Math.min(x,x2), Math.min(y,y2), rw, rh);
+        } else if (a.type === "text" && a.label) {
+          const label = String(a.label).slice(0, 48); const pad = 5, tw = ctx.measureText(label).width;
+          ctx.globalAlpha = .82; ctx.fillRect(x, Math.max(0,y-22), tw+pad*2, 24); ctx.globalAlpha = 1; ctx.fillStyle = "#07111f"; ctx.fillText(label, x+pad, Math.max(17,y-5)); ctx.fillStyle = color;
+        }
+      });
+      return out;
+    }
+
+    el.aiqpAnalyzeBtn.addEventListener("click", async () => {
+      if (!aiqpSourceImage) return;
+      if (!state.geminiKey || state.geminiKey.trim().length < 10) { showToast("សូមបញ្ចូល Gemini API Key ក្នុង Settings ជាមុនសិន។", "warning"); openSettingsModal(); return; }
+      el.aiqpAnalyzeBtn.disabled = true; el.aiqpSendBtn.disabled = true;
+      el.aiqpStatus.textContent = "Gemini AI កំពុងអានក្រាហ្វ និងកំណត់ទីតាំងសម្រាប់គូស...";
+      try {
+        const inputData = aiqpSourceImage.toDataURL("image/jpeg", .9).split(",")[1];
+        const prompt = `You are an ICT chart analyst. Inspect the supplied trading chart image only. Do not invent unreadable prices or claim certainty. Identify visible market structure, liquidity pools/sweeps, FVG, order blocks, premium/discount if identifiable, possible entry/SL/TP zones, and explain uncertainty. Return ONLY JSON with this schema: {"symbol":"...","timeframe":"...","bias":"BULLISH|BEARISH|RANGE|UNCLEAR","analysis":"plain text concise analysis","annotations":[{"type":"rect|line|arrow|text","x":0.0,"y":0.0,"x2":0.0,"y2":0.0,"color":"#22d3ee","label":"short label"}]}. Coordinates must be normalized 0..1 relative to the full image (origin top-left). Use rectangles for zones (FVG/OB/liquidity), arrows for likely direction, lines for structure levels, and text labels such as BOS, CHoCH, FVG, OB, BSL, SSL, ENTRY, SL, TP. Maximum 18 annotations. Only annotate levels that are actually visible or reasonably identifiable. If unclear, say so. Write analysis in ${state.lang === "km" ? "Khmer" : "English"}.`;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.geminiModel)}:generateContent?key=${encodeURIComponent(state.geminiKey.trim())}`;
+        const response = await fetch(endpoint, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:"image/jpeg",data:inputData}}]}],generationConfig:{temperature:.15,maxOutputTokens:1800,responseMimeType:"application/json"}}) });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result?.error?.message || `Gemini HTTP ${response.status}`);
+        const raw = result?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("") || "";
+        const clean = cleanGeminiOutput(raw); const data = JSON.parse(clean);
+        const annotated = aiqpDrawAnnotations(aiqpSourceImage, data.annotations || []);
+        const ctx = el.aiqpCanvas.getContext("2d"); el.aiqpCanvas.width = annotated.width; el.aiqpCanvas.height = annotated.height; ctx.drawImage(annotated,0,0);
+        aiqpReport = `🧠 AI QP — ${data.symbol || state.currentSymbol} (${data.timeframe || "TF មិនស្គាល់"})\nBias: ${data.bias || "UNCLEAR"}\n\n${data.analysis || "មិនមានការពន្យល់ពី AI"}`;
+        el.aiqpAnalysis.textContent = aiqpReport; el.aiqpAnalysis.classList.remove("hidden");
+        aiqpAnnotatedBlob = await new Promise(resolve => el.aiqpCanvas.toBlob(resolve, "image/jpeg", .92));
+        if (!aiqpAnnotatedBlob) throw new Error("មិនអាចបង្កើតរូបភាពដែលបានគូសបានទេ");
+        el.aiqpSendBtn.disabled = false; el.aiqpStatus.textContent = `វិភាគរួចរាល់ · គូសសញ្ញា ${Math.min((data.annotations||[]).length,35)} កន្លែង។ សូមពិនិត្យមុនផ្ញើ។`;
+        showToast("AI QP វិភាគ និងគូសក្រាហ្វរួចរាល់!", "success");
+      } catch (err) {
+        console.error("AI QP error", err); el.aiqpStatus.textContent = `មានបញ្ហា៖ ${err.message}`; showToast(`AI QP Error: ${err.message}`, "error");
+      } finally { el.aiqpAnalyzeBtn.disabled = false; }
+    });
+
+    el.aiqpSendBtn.addEventListener("click", async () => {
+      const token = (state.tgToken || "").trim(), chatId = (state.tgChatId || "").trim();
+      if (!token || !chatId) { showToast("សូមកំណត់ Telegram Bot Token និង Chat ID ក្នុង Settings ជាមុនសិន។", "warning"); openSettingsModal(); return; }
+      if (!aiqpAnnotatedBlob) { showToast("សូមវិភាគរូបភាពជាមុនសិន។", "warning"); return; }
+      el.aiqpSendBtn.disabled = true; el.aiqpStatus.textContent = "កំពុងផ្ញើរូបភាពដែលបានគូសទៅ Telegram...";
+      try {
+        const form = new FormData(); form.append("chat_id", chatId); form.append("photo", aiqpAnnotatedBlob, "AI_QP_ICT_Analysis.jpg");
+        form.append("caption", aiqpReport.slice(0, 950));
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {method:"POST",body:form});
+        const data = await res.json(); if (!res.ok || !data.ok) throw new Error(data.description || `Telegram HTTP ${res.status}`);
+        el.aiqpStatus.textContent = "បានផ្ញើរូបភាពវិភាគទៅ Telegram ជោគជ័យ។"; showToast("បានផ្ញើ AI QP ទៅ Telegram ជោគជ័យ!", "success");
+      } catch (err) { el.aiqpStatus.textContent = `Telegram Error: ${err.message}`; showToast(`Telegram Error: ${err.message}`, "error"); }
+      finally { el.aiqpSendBtn.disabled = false; }
     });
 
     el.tabXAUUSD.addEventListener("click", () => switchSymbol("XAUUSD"));
