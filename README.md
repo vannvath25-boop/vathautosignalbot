@@ -2537,7 +2537,8 @@ ${structureContext}
    - For BUY: TP should be at BSL (Buy-Side Liquidity above current price)
    - For SELL: TP should be at SSL (Sell-Side Liquidity below current price)
    - If valid candle data is available, follow the deterministic ICT engine: if it confirms NEUTRAL or score < 65, output NEUTRAL. Do not invent an ICT setup. If it provides Entry/SL/TP, use those as primary levels.
-   - If valid candle data is NOT available, do not pretend the ICT engine confirmed NEUTRAL. You may provide a PROVISIONAL image-only BUY/SELL setup only when the chart visibly supports the direction and exact Entry/SL/TP prices are readable. If prices are not readable or the setup is unclear, output NEUTRAL and explain that live candle data is missing.
+   - Always complete the chart analysis when the image is readable. Give the clearest directional bias (BUY or SELL) when price structure supports one, even if the ICT engine does not confirm it; clearly label it PROVISIONAL / AI BIAS, not an ICT-confirmed entry. Use NEUTRAL only when the chart is unreadable, contradictory, or genuinely has no directional edge.
+   - Never invent exact Entry/SL/TP prices. If a price cannot be read or calculated from reliable market data, leave that field null and explain why in reasoning. A directional bias can still be displayed without trade levels.
    - Winrate must be 0 unless a real historical backtest result is supplied; confluence score is not winrate.
 
 Note: This is ${sym.displayName}. Price scale differs (Bitcoin 5-6 digits, Gold 4 digits).
@@ -2586,38 +2587,45 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
         let dir = String(parsed.signal || "NEUTRAL").toUpperCase().trim();
         if (!["BUY", "SELL", "NEUTRAL"].includes(dir)) dir = "NEUTRAL";
 
-        if (hasCandleData) {
-          // With real candle data, the rule-based ICT engine remains the authority.
-          if (ictEngine.direction === "NEUTRAL" || ictEngine.score < 65 ||
-              dir !== ictEngine.direction || ictEngine.entry == null || ictEngine.sl == null) {
-            dir = "NEUTRAL";
-            parsed.entry = ""; parsed.entry2 = null; parsed.tp = ""; parsed.tp2 = null; parsed.sl = "";
-            parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km"
-              ? ` | ICT Engine មិនទាន់បញ្ជាក់ setup ទេ (ពិន្ទុ ${ictEngine.score}/100)។`
-              : ` | ICT setup not confirmed (score ${ictEngine.score}/100).`);
-          } else {
-            dir = ictEngine.direction;
-            parsed.entry = ictEngine.entry; parsed.sl = ictEngine.sl;
-            if (ictEngine.tp != null) parsed.tp = ictEngine.tp;
+        const hasValidImageLevels = (() => {
+          const e = Number(parsed.entry), s = Number(parsed.sl), t = Number(parsed.tp);
+          if (![e, s, t].every(v => Number.isFinite(v) && v > 0)) return false;
+          return (dir === "BUY" && s < e && e < t) || (dir === "SELL" && t < e && e < s);
+        })();
+
+        if (hasCandleData && ictEngine.direction !== "NEUTRAL" &&
+            ictEngine.score >= 65 && dir === ictEngine.direction &&
+            ictEngine.entry != null && ictEngine.sl != null) {
+          // ICT-confirmed setup: use deterministic engine prices.
+          dir = ictEngine.direction;
+          parsed.entry = ictEngine.entry;
+          parsed.sl = ictEngine.sl;
+          if (ictEngine.tp != null) parsed.tp = ictEngine.tp;
+          parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km"
+            ? ` | ICT បានបញ្ជាក់ setup (${ictEngine.score}/100)។`
+            : ` | ICT-confirmed setup (${ictEngine.score}/100).`);
+        } else if (dir === "BUY" || dir === "SELL") {
+          // Keep a clear AI directional bias visible even when ICT/live candles do not confirm it.
+          // Never manufacture levels: keep only levels that form a valid risk structure.
+          if (!hasValidImageLevels) {
+            parsed.entry = ""; parsed.entry2 = null;
+            parsed.tp = ""; parsed.tp2 = null; parsed.sl = "";
           }
+          parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km"
+            ? (hasCandleData
+                ? ` | ទិសដៅនេះជាការវាយតម្លៃបឋមរបស់ AI ប៉ុណ្ណោះ; ICT មិនទាន់បញ្ជាក់ទេ (ពិន្ទុ ${ictEngine.score}/100)។`
+                : " | ទិសដៅនេះជាការវាយតម្លៃបឋមពីរូបភាព; មិនទាន់ផ្ទៀងផ្ទាត់ដោយ Live Candles ទេ។")
+            : (hasCandleData
+                ? ` | Provisional AI bias only; ICT has not confirmed it (score ${ictEngine.score}/100).`
+                : " | Provisional image-only bias; not verified by live candles."));
         } else {
-          // Without candles, only accept a clearly priced, image-based provisional setup.
-          const imageEntry = Number(parsed.entry), imageSL = Number(parsed.sl), imageTP = Number(parsed.tp);
-          const validNumbers = [imageEntry, imageSL, imageTP].every(v => Number.isFinite(v) && v > 0);
-          const validDirectionLevels = validNumbers &&
-            ((dir === "BUY" && imageSL < imageEntry && imageEntry < imageTP) ||
-             (dir === "SELL" && imageTP < imageEntry && imageEntry < imageSL));
-          if ((dir !== "BUY" && dir !== "SELL") || !validDirectionLevels) {
-            dir = "NEUTRAL";
-            parsed.entry = ""; parsed.entry2 = null; parsed.tp = ""; parsed.tp2 = null; parsed.sl = "";
-            parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km"
-              ? " | មិនមាន Live Candles គ្រប់គ្រាន់ទេ ហើយតម្លៃ Entry/TP/SL ក្នុងរូបមិនអាចបញ្ជាក់បាន។ សូមពិនិត្យ API Twelve Data និង Timeframe។"
-              : " | Live candle data is unavailable and the image does not provide a verifiable Entry/TP/SL set. Check the Twelve Data API and timeframe.");
-          } else {
-            parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km"
-              ? " | សញ្ញាបណ្តោះអាសន្នពីរូបភាពប៉ុណ្ណោះ (មិនទាន់បានផ្ទៀងផ្ទាត់ដោយ Live ICT Candles)។"
-              : " | Provisional image-only setup; not verified by live ICT candles.");
-          }
+          // No defensible direction: still render a complete NEUTRAL analysis, not a blank result.
+          dir = "NEUTRAL";
+          parsed.entry = ""; parsed.entry2 = null;
+          parsed.tp = ""; parsed.tp2 = null; parsed.sl = "";
+          parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km"
+            ? " | មិនទាន់មានទិសដៅ BUY/SELL ដែលមានភស្តុតាងគ្រប់គ្រាន់ទេ។ សូមរង់ចាំ setup ច្បាស់។"
+            : " | No sufficiently supported BUY/SELL direction yet. Wait for a clearer setup.");
         }
         parsed.signal = dir;
         const numEntry = parseFloat(parsed.entry);
