@@ -154,8 +154,115 @@
       transition: all 0.2s ease;
     }
   </style>
+
+  <style id="vath-premium-ui">
+    :root {
+      --vath-cyan: #22d3ee;
+      --vath-blue: #6366f1;
+      --vath-gold: #fbbf24;
+      --vath-glass: rgba(13, 22, 40, .78);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(34,211,238,.11), transparent 34%),
+        radial-gradient(ellipse at 88% 18%, rgba(99,102,241,.13), transparent 36%),
+        radial-gradient(ellipse at 55% 100%, rgba(245,158,11,.07), transparent 38%),
+        linear-gradient(145deg,#060a13 0%,#0a1020 48%,#070b14 100%);
+      background-attachment: fixed;
+    }
+    body::before, body::after {
+      content:""; position:fixed; pointer-events:none; z-index:0; border-radius:50%;
+      filter:blur(70px); opacity:.16; animation:vathDrift 18s ease-in-out infinite alternate;
+    }
+    body::before { width:260px;height:260px;top:18%;left:-120px;background:#06b6d4; }
+    body::after { width:300px;height:300px;right:-150px;bottom:8%;background:#6366f1;animation-delay:-7s; }
+    @keyframes vathDrift { from{transform:translate3d(0,-12px,0) scale(.92)} to{transform:translate3d(45px,35px,0) scale(1.12)} }
+    #mainView, #aiqpPage, #settingsModal, #aboutModal, #toastContainer { isolation:isolate; }
+    #mainView > header, #aiqpPage > div > div:first-child {
+      border-color:rgba(148,163,184,.16)!important;
+      box-shadow:0 8px 35px rgba(0,0,0,.22);
+    }
+    .glass-panel {
+      background:linear-gradient(145deg,rgba(17,29,51,.88),rgba(9,16,30,.86));
+      border:1px solid rgba(103,232,249,.16);
+      box-shadow:0 18px 55px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.045);
+      transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+    }
+    .glass-panel:hover { border-color:rgba(103,232,249,.28); box-shadow:0 22px 65px rgba(0,0,0,.34),0 0 24px rgba(34,211,238,.055); }
+    button, .symbol-tab, .symbol-select-card, #menuDropdown a {
+      transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease, filter .22s ease;
+    }
+    button:not(:disabled):hover { filter:brightness(1.08); }
+    button:not(:disabled):active { transform:translateY(1px) scale(.985); }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline:2px solid rgba(34,211,238,.8); outline-offset:3px;
+    }
+    #menuBtn { background:linear-gradient(135deg,rgba(30,41,59,.95),rgba(15,23,42,.9)); }
+    #menuDropdown { border-color:rgba(103,232,249,.2); box-shadow:0 24px 65px rgba(0,0,0,.55); }
+    #aboutModal:not(.hidden) { animation:vathFadeIn .24s ease both; }
+    #aboutModal:not(.hidden) > div { animation:vathModalIn .38s cubic-bezier(.2,.8,.2,1) both; border:1px solid rgba(129,140,248,.24); box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 45px rgba(99,102,241,.1); }
+    #aiqpPage:not(.hidden) { animation:vathFadeIn .28s ease both; }
+    #aiqpPage .glass-panel { position:relative; overflow:hidden; }
+    #aiqpPage .glass-panel::before {
+      content:"";position:absolute;inset:0 0 auto;height:1px;
+      background:linear-gradient(90deg,transparent,rgba(34,211,238,.7),rgba(129,140,248,.65),transparent);
+      opacity:.8;
+    }
+    #aiqpChooseBtn { background:linear-gradient(135deg,rgba(8,145,178,.13),rgba(79,70,229,.12)); border-color:rgba(34,211,238,.42); min-height:76px; }
+    #aiqpChooseBtn:hover { background:linear-gradient(135deg,rgba(8,145,178,.22),rgba(79,70,229,.2)); box-shadow:0 0 28px rgba(34,211,238,.1); }
+    #aiqpAnalyzeBtn:not(:disabled) { box-shadow:0 9px 28px rgba(8,145,178,.2); }
+    #aiqpSendBtn:not(:disabled) { box-shadow:0 9px 28px rgba(14,165,233,.12); }
+    #aiqpPreviewWrap { box-shadow:0 16px 45px rgba(0,0,0,.35); }
+    #aiqpPlaceholder { background:radial-gradient(circle at 50% 35%,rgba(34,211,238,.08),transparent 55%),rgba(5,10,20,.72); }
+    #aiqpPlaceholder i { color:#67e8f9; filter:drop-shadow(0 0 14px rgba(34,211,238,.3)); animation:vathFloat 3.5s ease-in-out infinite; }
+    #geminiStatusBadge, #tgStatusBadge { backdrop-filter:blur(12px); }
+    #geminiDot, #tgDot { box-shadow:0 0 10px currentColor; }
+    .symbol-tab.active { box-shadow:0 7px 22px rgba(245,158,11,.24); }
+    .symbol-select-card:hover { border-color:rgba(34,211,238,.38); }
+    .chat-bubble-ai { box-shadow:0 8px 24px rgba(0,0,0,.16); }
+    input,select,textarea { transition:border-color .2s ease,box-shadow .2s ease; }
+    input:focus,select:focus,textarea:focus { border-color:rgba(34,211,238,.55)!important; box-shadow:0 0 0 3px rgba(34,211,238,.08); }
+    @keyframes vathFadeIn { from{opacity:0} to{opacity:1} }
+    @keyframes vathModalIn { from{opacity:0;transform:translateY(18px) scale(.975)} to{opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes vathFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    @keyframes vathShine { 0%{background-position:180% 0} 100%{background-position:-180% 0} }
+    .vath-live-glow { background:linear-gradient(100deg,rgba(34,211,238,.08),rgba(99,102,241,.16),rgba(34,211,238,.08));background-size:220% 100%;animation:vathShine 7s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+    @media (max-width:640px) {
+      .glass-panel { border-radius:18px; }
+      #aiqpPage > div { padding-left:14px;padding-right:14px; }
+      #aiqpPage .glass-panel { padding:15px; }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen bg-trading-grid flex flex-col justify-between selection:bg-amber-500/30 selection:text-amber-200">
+<div id="animatedTradingBg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="chartStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.05"/><stop offset=".48" stop-color="#7657f5" stop-opacity=".72"/><stop offset="1" stop-color="#2491ff" stop-opacity=".24"/></linearGradient>
+      <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".14"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient>
+      <filter id="chartGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g class="chart-grid">
+      <path d="M0 150H1440 M0 300H1440 M0 450H1440 M0 600H1440 M0 750H1440 M180 0V900 M360 0V900 M540 0V900 M720 0V900 M900 0V900 M1080 0V900 M1260 0V900"/>
+    </g>
+    <g class="chart-candles">
+      <g transform="translate(90 0)"><path d="M0 280V390 M0 520V610 M95 210V350 M95 390V470 M190 360V500 M190 530V640 M285 250V370 M285 410V500 M380 180V310 M380 350V420 M475 300V430 M475 460V550 M570 220V340 M570 370V450 M665 160V280 M665 315V400 M760 270V390 M760 420V500 M855 190V320 M855 350V430 M950 120V250 M950 280V360 M1045 220V350 M1045 380V470 M1140 140V260 M1140 290V370 M1235 90V210 M1235 240V330" stroke="#8c72ee" stroke-width="3" opacity=".24"/>
+      <path d="M-13 315h26v55h-26z M82 280h26v75h-26z M177 430h26v62h-26z M272 290h26v85h-26z M367 225h26v82h-26z M462 350h26v80h-26z M557 265h26v70h-26z M652 205h26v75h-26z M747 315h26v75h-26z M842 230h26v90h-26z M937 155h26v95h-26z M1032 275h26v75h-26z M1127 175h26v85h-26z M1222 125h26v85h-26z" fill="#8b5cf6" opacity=".12"/>
+      <path d="M0 315h0v55 M95 280v75 M190 430v62 M285 290v85 M380 225v82 M475 350v80 M570 265v70 M665 205v75 M760 315v75 M855 230v90 M950 155v95 M1045 275v75 M1140 175v85 M1235 125v85" stroke="#6d4aff" stroke-width="8" stroke-linecap="round" opacity=".2"/>
+      </g>
+    </g>
+    <path class="chart-area" d="M0 650 L90 620 180 665 270 560 360 585 450 480 540 520 630 390 720 430 810 335 900 390 990 270 1080 310 1170 205 1260 245 1350 130 1440 165 V900 H0Z"/>
+    <path class="chart-line chart-line-glow" d="M0 650 L90 620 180 665 270 560 360 585 450 480 540 520 630 390 720 430 810 335 900 390 990 270 1080 310 1170 205 1260 245 1350 130 1440 165"/>
+    <path class="chart-line chart-line-main" d="M0 650 L90 620 180 665 270 560 360 585 450 480 540 520 630 390 720 430 810 335 900 390 990 270 1080 310 1170 205 1260 245 1350 130 1440 165"/>
+    <circle class="chart-pulse" cx="1350" cy="130" r="8"/>
+  </svg>
+  <div class="chart-scanline"></div>
+</div>
 
   <div id="toastContainer" class="fixed top-toast-safe right-0 sm:right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
@@ -2354,7 +2461,10 @@ CRITICAL: Return ONLY raw JSON, no markdown, no explanations.`;
       if (state.liveData && state.liveData.candles && state.liveData.symbol === state.currentSymbol) {
         candles = state.liveData.candles;
       }
-      
+      // The ICT engine requires at least 30 valid candles. Missing data is not a confirmed NEUTRAL setup.
+      const hasCandleData = Array.isArray(candles) && candles.length >= 30 &&
+        candles.every(c => Number.isFinite(c.open) && Number.isFinite(c.high) &&
+          Number.isFinite(c.low) && Number.isFinite(c.close));
       const atr = calculateATR(candles, 14);
       const activeFVG = detectFVG(candles, 0.0015);
       const activeOB = detectOrderBlocks(candles, atr);
@@ -2426,7 +2536,8 @@ ${structureContext}
    - If recent LIQUIDITY SWEEP occurred (Bullish Sweep at SSL → look for BUY; Bearish Sweep at BSL → look for SELL), it strengthens your signal
    - For BUY: TP should be at BSL (Buy-Side Liquidity above current price)
    - For SELL: TP should be at SSL (Sell-Side Liquidity below current price)
-   - If deterministic ICT engine says NEUTRAL or score < 65, output NEUTRAL. Do not invent an ICT setup. If it provides Entry/SL/TP, use those as primary levels.
+   - If valid candle data is available, follow the deterministic ICT engine: if it confirms NEUTRAL or score < 65, output NEUTRAL. Do not invent an ICT setup. If it provides Entry/SL/TP, use those as primary levels.
+   - If valid candle data is NOT available, do not pretend the ICT engine confirmed NEUTRAL. You may provide a PROVISIONAL image-only BUY/SELL setup only when the chart visibly supports the direction and exact Entry/SL/TP prices are readable. If prices are not readable or the setup is unclear, output NEUTRAL and explain that live candle data is missing.
    - Winrate must be 0 unless a real historical backtest result is supplied; confluence score is not winrate.
 
 Note: This is ${sym.displayName}. Price scale differs (Bitcoin 5-6 digits, Gold 4 digits).
@@ -2472,18 +2583,46 @@ CRITICAL: Return ONLY valid raw JSON. No markdown. Start with { end with }.`;
         }
 
         parsed.winrate = 0; // No verified backtest is implemented in this client.
-        if (ictEngine.direction === "NEUTRAL" || ictEngine.score < 65 || (parsed.signal || "").toUpperCase() !== ictEngine.direction || ictEngine.entry == null || ictEngine.sl == null) {
-          parsed.signal = "NEUTRAL";
-          parsed.entry = ""; parsed.entry2 = null; parsed.tp = ""; parsed.tp2 = null; parsed.sl = "";
-          parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km" ? ` | ប្រព័ន្ធ ICT មិនទាន់បញ្ជាក់ setup ទេ (ពិន្ទុ ${ictEngine.score}/100)។` : ` | ICT setup not confirmed (score ${ictEngine.score}/100).`);
+        let dir = String(parsed.signal || "NEUTRAL").toUpperCase().trim();
+        if (!["BUY", "SELL", "NEUTRAL"].includes(dir)) dir = "NEUTRAL";
+
+        if (hasCandleData) {
+          // With real candle data, the rule-based ICT engine remains the authority.
+          if (ictEngine.direction === "NEUTRAL" || ictEngine.score < 65 ||
+              dir !== ictEngine.direction || ictEngine.entry == null || ictEngine.sl == null) {
+            dir = "NEUTRAL";
+            parsed.entry = ""; parsed.entry2 = null; parsed.tp = ""; parsed.tp2 = null; parsed.sl = "";
+            parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km"
+              ? ` | ICT Engine មិនទាន់បញ្ជាក់ setup ទេ (ពិន្ទុ ${ictEngine.score}/100)។`
+              : ` | ICT setup not confirmed (score ${ictEngine.score}/100).`);
+          } else {
+            dir = ictEngine.direction;
+            parsed.entry = ictEngine.entry; parsed.sl = ictEngine.sl;
+            if (ictEngine.tp != null) parsed.tp = ictEngine.tp;
+          }
         } else {
-          parsed.entry = ictEngine.entry; parsed.sl = ictEngine.sl;
-          if (ictEngine.tp != null) parsed.tp = ictEngine.tp;
+          // Without candles, only accept a clearly priced, image-based provisional setup.
+          const imageEntry = Number(parsed.entry), imageSL = Number(parsed.sl), imageTP = Number(parsed.tp);
+          const validNumbers = [imageEntry, imageSL, imageTP].every(v => Number.isFinite(v) && v > 0);
+          const validDirectionLevels = validNumbers &&
+            ((dir === "BUY" && imageSL < imageEntry && imageEntry < imageTP) ||
+             (dir === "SELL" && imageTP < imageEntry && imageEntry < imageSL));
+          if ((dir !== "BUY" && dir !== "SELL") || !validDirectionLevels) {
+            dir = "NEUTRAL";
+            parsed.entry = ""; parsed.entry2 = null; parsed.tp = ""; parsed.tp2 = null; parsed.sl = "";
+            parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km"
+              ? " | មិនមាន Live Candles គ្រប់គ្រាន់ទេ ហើយតម្លៃ Entry/TP/SL ក្នុងរូបមិនអាចបញ្ជាក់បាន។ សូមពិនិត្យ API Twelve Data និង Timeframe។"
+              : " | Live candle data is unavailable and the image does not provide a verifiable Entry/TP/SL set. Check the Twelve Data API and timeframe.");
+          } else {
+            parsed.reasoning = (parsed.reasoning || "") + (state.lang === "km"
+              ? " | សញ្ញាបណ្តោះអាសន្នពីរូបភាពប៉ុណ្ណោះ (មិនទាន់បានផ្ទៀងផ្ទាត់ដោយ Live ICT Candles)។"
+              : " | Provisional image-only setup; not verified by live ICT candles.");
+          }
         }
+        parsed.signal = dir;
         const numEntry = parseFloat(parsed.entry);
         const numSL = parseFloat(parsed.sl);
         let numTP = parseFloat(parsed.tp);
-        const dir = (parsed.signal || "").toUpperCase();
 
         if (!isNaN(numEntry) && !isNaN(numSL) && !isNaN(numTP)) {
           const slDistance = Math.abs(numEntry - numSL);
@@ -3086,5 +3225,107 @@ If asked about specific price predictions, emphasize risk management and never g
       if (state.twelveDataKey) startLiveDataRefresh();
     });
   </script>
+<style id="vath-complete-pearl-violet-theme">
+
+/* VATH AUTO Signal — complete Pearl / Violet theme refresh */
+:root {
+  color-scheme: light;
+  --vath-bg: #f4f5fb;
+  --vath-surface: #ffffff;
+  --vath-surface-soft: #f7f7ff;
+  --vath-ink: #17213b;
+  --vath-muted: #64708a;
+  --vath-primary: #6d4aff;
+  --vath-primary-2: #9a55ff;
+  --vath-line: #e2e5f0;
+}
+html, body { background-color: var(--vath-bg) !important; color: var(--vath-ink) !important; }
+body {
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(109,74,255,.13), transparent 34%),
+    radial-gradient(ellipse at 92% 18%, rgba(36,145,255,.10), transparent 33%),
+    radial-gradient(ellipse at 50% 100%, rgba(185,117,255,.10), transparent 42%),
+    linear-gradient(145deg,#f8f8ff 0%,#eef1fa 52%,#f8f7ff 100%) !important;
+  background-attachment: fixed;
+}
+body::before { background:#8b5cf6 !important; opacity:.10 !important; }
+body::after { background:#38bdf8 !important; opacity:.10 !important; }
+.bg-trading-grid {
+  background-image:linear-gradient(to right,rgba(83,95,130,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(83,95,130,.055) 1px,transparent 1px) !important;
+}
+.glass-panel {
+  background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(247,248,255,.96)) !important;
+  border:1px solid rgba(109,74,255,.13) !important;
+  box-shadow:0 14px 38px rgba(46,53,94,.09),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.glass-panel:hover { border-color:rgba(109,74,255,.28) !important; box-shadow:0 18px 44px rgba(75,62,145,.13),0 0 22px rgba(109,74,255,.06) !important; }
+/* Replace the old near-black surfaces with clean white / lavender surfaces. */
+[class~="bg-[#070B14]"], [class~="bg-[#070B14]/90"], [class~="bg-[#070B14]/95"],
+[class~="bg-[#080D19]"], [class~="bg-[#080D19]/90"], [class~="bg-[#0E1525]/95"],
+[class~="bg-slate-800"], [class~="bg-slate-800/80"], [class~="bg-slate-800/90"] {
+  background-color:#f0f1fa !important;
+}
+[class~="bg-black/30"], [class~="bg-black/80"] { background-color:rgba(31,38,65,.42) !important; }
+/* Main brand accent: amber / gold becomes violet. */
+[class~="bg-amber-400"], [class~="bg-amber-500"], [class~="bg-amber-500/10"], [class~="bg-amber-500/15"] { background-color:#eee9ff !important; }
+[class~="text-amber-200"], [class~="text-amber-300"], [class~="text-amber-400"], [class~="text-amber-400/80"] { color:#6845e8 !important; }
+[class~="border-amber-400/40"], [class~="border-amber-400/50"], [class~="border-amber-500/20"], [class~="border-amber-500/25"], [class~="border-amber-500/30"] { border-color:rgba(109,74,255,.28) !important; }
+[class~="from-amber-200"], [class~="from-amber-400"], [class~="from-amber-500"], [class~="from-amber-500/20"] { --tw-gradient-from:#8b5cf6 var(--tw-gradient-from-position) !important; --tw-gradient-to:rgb(139 92 246 / 0) var(--tw-gradient-to-position) !important; }
+[class~="shadow-amber-500/10"], [class~="shadow-amber-500/20"], [class~="shadow-amber-500/25"] { --tw-shadow-color:rgba(109,74,255,.18) !important; }
+/* Cool accent shades become coordinated periwinkle / blue. */
+[class~="bg-cyan-500/20"], [class~="bg-cyan-500/5"], [class~="bg-indigo-500/10"], [class~="bg-indigo-500/20"], [class~="bg-purple-500/10"], [class~="bg-purple-500/15"], [class~="bg-purple-500/20"] { background-color:#eeeaff !important; }
+[class~="text-cyan-200"], [class~="text-cyan-300"], [class~="text-indigo-200"], [class~="text-indigo-300"], [class~="text-indigo-400"], [class~="text-purple-200"], [class~="text-purple-400"] { color:#6044d8 !important; }
+[class~="border-cyan-400/40"], [class~="border-cyan-400/50"], [class~="border-cyan-500/25"], [class~="border-indigo-400/40"], [class~="border-indigo-500/20"], [class~="border-indigo-500/30"], [class~="border-purple-400/40"], [class~="border-purple-500/20"], [class~="border-purple-500/30"] { border-color:rgba(109,74,255,.24) !important; }
+/* Neutral text and borders tuned for the light theme. */
+[class~="text-white"], [class~="text-slate-100"], [class~="text-slate-200"], [class~="text-slate-300"] { color:#202944 !important; }
+[class~="text-slate-400"], [class~="text-slate-500"] { color:#68748e !important; }
+[class~="border-slate-700"], [class~="border-slate-800"], [class~="border-white/5"], [class~="border-white/10"], [class~="border-white/15"] { border-color:#e0e4f0 !important; }
+[class~="bg-white/5"], [class~="bg-white/10"] { background-color:rgba(109,74,255,.045) !important; }
+/* Header, menus, modals, forms and chat surfaces. */
+#mainView > header, #aiqpPage > div > div:first-child { background:rgba(255,255,255,.88) !important; border-color:#e2e5f0 !important; box-shadow:0 8px 30px rgba(45,54,92,.08) !important; }
+#menuBtn { background:linear-gradient(135deg,#eeeaff,#e8edff) !important; color:#5e43d4 !important; border:1px solid #ddd6ff !important; }
+#menuDropdown { background:#fff !important; border:1px solid #ddd8f5 !important; box-shadow:0 22px 55px rgba(44,42,91,.16) !important; }
+#aboutModal:not(.hidden) > div, #settingsModal:not(.hidden) > div { background:#fff !important; color:#202944 !important; border-color:#ded8ff !important; box-shadow:0 28px 80px rgba(47,43,94,.22) !important; }
+input, select, textarea { background:#fff !important; color:#202944 !important; border-color:#d9deeb !important; }
+input::placeholder, textarea::placeholder { color:#98a1b6 !important; }
+.chat-bubble-user { background:linear-gradient(135deg,#7657f5,#9a63f5) !important; color:#fff !important; }
+.chat-bubble-ai { background:#f0f1fa !important; border-color:#e1e3f0 !important; color:#202944 !important; }
+#aiqpChooseBtn { background:linear-gradient(135deg,#f0edff,#edf4ff) !important; border-color:#b9aaff !important; color:#6247db !important; }
+#aiqpChooseBtn:hover { background:linear-gradient(135deg,#e8e1ff,#e4efff) !important; }
+#aiqpPlaceholder { background:radial-gradient(circle at 50% 35%,rgba(109,74,255,.09),transparent 55%),#f5f5fc !important; color:#66708a !important; }
+#aiqpPlaceholder i { color:#7757ed !important; filter:drop-shadow(0 0 12px rgba(109,74,255,.22)) !important; }
+#aiqpPage .glass-panel::before { background:linear-gradient(90deg,transparent,rgba(109,74,255,.65),rgba(56,150,255,.55),transparent) !important; }
+#aiqpAnalyzeBtn:not(:disabled), #aiqpSendBtn:not(:disabled) { box-shadow:0 8px 24px rgba(109,74,255,.16) !important; }
+.symbol-tab.active { background:linear-gradient(135deg,#7657f5,#9a63f5) !important; color:#fff !important; box-shadow:0 7px 22px rgba(109,74,255,.22) !important; }
+.symbol-tab.active.btc { background:linear-gradient(135deg,#4285f4,#6b63ef) !important; color:#fff !important; }
+.symbol-select-card.selected { border-color:#7657f5 !important; background:rgba(118,87,245,.08) !important; box-shadow:0 0 18px rgba(109,74,255,.12) !important; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline-color:rgba(109,74,255,.75) !important; }
+input:focus, select:focus, textarea:focus { border-color:rgba(109,74,255,.55) !important; box-shadow:0 0 0 3px rgba(109,74,255,.09) !important; }
+::-webkit-scrollbar-track { background:#f0f1fa !important; }
+::-webkit-scrollbar-thumb { background:#c7c3e6 !important; }
+::-webkit-scrollbar-thumb:hover { background:#8067ed !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .glass-panel { transition:background .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease !important; }
+}
+
+
+/* Animated market-chart background layer */
+#animatedTradingBg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.72;isolation:isolate}
+#animatedTradingBg svg{width:100%;height:100%;display:block}
+#animatedTradingBg .chart-grid path{fill:none;stroke:rgba(109,74,255,.09);stroke-width:1;stroke-dasharray:3 10}
+#animatedTradingBg .chart-area{fill:url(#chartFill);opacity:.7}
+#animatedTradingBg .chart-line{fill:none;stroke:url(#chartStroke);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1900;stroke-dashoffset:1900}
+#animatedTradingBg .chart-line-main{animation:marketLineDraw 13s ease-in-out infinite alternate}
+#animatedTradingBg .chart-line-glow{stroke:#8b5cf6;stroke-width:10;opacity:.12;filter:url(#chartGlow);animation:marketLineDraw 13s ease-in-out infinite alternate}
+#animatedTradingBg .chart-pulse{fill:#8b5cf6;filter:url(#chartGlow);opacity:.65;transform-box:fill-box;transform-origin:center;animation:marketPulse 2.8s ease-in-out infinite}
+#animatedTradingBg .chart-candles{transform-origin:center;animation:candleDrift 18s ease-in-out infinite alternate}
+#animatedTradingBg .chart-scanline{position:absolute;left:0;right:0;top:-12%;height:2px;background:linear-gradient(90deg,transparent,rgba(109,74,255,.26),rgba(56,150,255,.2),transparent);box-shadow:0 0 18px rgba(109,74,255,.22);animation:marketScan 11s linear infinite}
+@keyframes marketLineDraw{0%{stroke-dashoffset:1900;opacity:.25}45%{opacity:.8}100%{stroke-dashoffset:0;opacity:.65}}
+@keyframes marketPulse{0%,100%{r:6;opacity:.35}50%{r:13;opacity:.8}}
+@keyframes candleDrift{0%{transform:translateY(8px)}100%{transform:translateY(-9px)}}
+@keyframes marketScan{0%{top:-5%}100%{top:105%}}
+@media(max-width:700px){#animatedTradingBg{opacity:.38}#animatedTradingBg .chart-grid path{stroke-width:1.5}}
+@media(prefers-reduced-motion:reduce){#animatedTradingBg *{animation:none!important;stroke-dashoffset:0!important}}
+</style>
 </body>
 </html>
